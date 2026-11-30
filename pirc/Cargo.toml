@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "contracts/pirc1_token",
+    "contracts/pirc2_subscription",
+    "contracts/pirc3_ai_agent",
+    "contracts/pirc4_rwa",
+    "contracts/pirc5_super_banking",
+    "contracts/pirc6_hyper_bridge",
+    "contracts/pirc7_autonomous_bank",
+    "contracts/pirc8_did_score",
+    "contracts/pirc9_cbdc_remittance",
+    "contracts/pirc10_dao",
+]
+
+[workspace.dependencies]
+soroban-sdk = "21.7.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

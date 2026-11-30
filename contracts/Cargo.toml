@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "subscription",
+    "ai-agent",
+    "rwa",
+    "dao",
+    "quantum-wallet",
+    "treasury",
+    "ai-marketplace",
+]
+
+[workspace.dependencies]
+soroban-sdk = "21.7.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

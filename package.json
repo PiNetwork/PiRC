@@ -1,14 +1,27 @@
 {
-  "name": "pirc",
-  "version": "2.1.0",
+  "name": "kosasih-pirc-ecosystem",
+  "version": "3.0.0",
   "private": true,
-  "workspaces": [
-    "pirc-dashboard"
-  ],
   "scripts": {
-    "dev": "npm run dev --workspace=pirc-dashboard",
-    "build": "npm run build --workspace=pirc-dashboard",
-    "start": "npm run start --workspace=pirc-dashboard",
-    "lint": "node --check pirc-dashboard/server/server.js"
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.18",
+    "lucide-react": "^1.84.0",
+    "next": "^14.2.18",
+    "postcss": "^8.5.34",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "5.7.2"
   }
 }
