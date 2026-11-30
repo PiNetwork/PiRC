@@ -1,14 +1,32 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Landmark, ShieldAlert } from 'lucide-react';
+import { Landmark, ShieldAlert, CreditCard, ShieldCheck, Users } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
 
 export default function AutonomousBankingPage() {
-  const { piScore, suspiciousAlerts, updateAlertStatus, sendPi, receivePi } = useEcosystem();
+  const {
+    piScore,
+    suspiciousAlerts,
+    updateAlertStatus,
+    sendPi,
+    receivePi,
+    creditLineUsedPi,
+    creditLineLimitPi,
+    drawCreditLine,
+    repayCreditLine,
+    claimRwaInsurance,
+    runAutoPayroll,
+    rwaAssets,
+    claimDailyUbi,
+    ubiClaimedToday,
+  } = useEcosystem();
 
   const [loanAmt, setLoanAmt] = useState('300');
   const [lendAmt, setLendAmt] = useState('150');
+  const [creditAmt, setCreditAmt] = useState('100');
+  const [payrollCount, setPayrollCount] = useState('5');
+  const [payrollEach, setPayrollEach] = useState('25');
   const [invoiceClient, setInvoiceClient] = useState('@global_merchant');
   const [invoiceAmt, setInvoiceAmt] = useState('45');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -23,22 +41,34 @@ export default function AutonomousBankingPage() {
             <Landmark className="w-7 h-7 text-amber-400" />
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                Pi-Nexus Autonomous Banking Network
+                Pi-Nexus Autonomous Banking Network V2
               </h1>
               <p className="text-sm text-gray-400">
-                No human needed for daily ops · Auto-Loans, Auto-Staking, Auto-Dividends, Autonomous Node Validation & Mainnet Trigger.
+                PiRC-7 V2 + PiRC-24: Auto-Loans, PI SCORE 800+ Credit Line, RWA Drawdown Insurance, 30-Day Auto-Payroll, and Daily UBI.
               </p>
             </div>
           </div>
-          <button
-            onClick={() => {
-              setMainnetArmed((v) => !v);
-              setStatusMsg('Mainnet Trigger evaluated: All conditions met — settlement pipeline operational.');
-            }}
-            className="min-h-[48px] rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 whitespace-nowrap"
-          >
-            Mainnet Trigger: {mainnetArmed ? 'ARMED' : 'STANDBY'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => {
+                const res = claimDailyUbi();
+                setStatusMsg(res.message);
+              }}
+              disabled={ubiClaimedToday}
+              className="min-h-[48px] rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 disabled:opacity-50"
+            >
+              {ubiClaimedToday ? 'Daily UBI Claimed' : 'Claim +1 Pi UBI (PiRC-24)'}
+            </button>
+            <button
+              onClick={() => {
+                setMainnetArmed((v) => !v);
+                setStatusMsg('Mainnet Trigger evaluated: All conditions met — settlement pipeline operational.');
+              }}
+              className="min-h-[48px] rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 whitespace-nowrap"
+            >
+              Mainnet Trigger: {mainnetArmed ? 'ARMED' : 'STANDBY'}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -95,7 +125,7 @@ export default function AutonomousBankingPage() {
             </div>
 
             <div className="rounded-lg border border-white/10 bg-[#171C28] p-4 space-y-3">
-              <label className="block text-xs text-gray-400">Auto-Loan Borrow Pi (PI SCORE ≥ 650)</label>
+              <label className="block text-xs text-gray-400">Auto-Loan Borrow Pi (PI SCORE &ge; 650)</label>
               <input
                 type="number"
                 value={loanAmt}
@@ -119,7 +149,7 @@ export default function AutonomousBankingPage() {
         </section>
 
         <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-4">
-          <h2 className="text-xl font-bold text-white">PiSmartTx & Pi-Nexus Interbank Bridge</h2>
+          <h2 className="text-xl font-bold text-white">PiSmartTx &amp; Pi-Nexus Interbank Bridge</h2>
           <p className="text-sm text-gray-400">
             Merchant auto-settlement, recurring PiRC-2 subscriptions, instant invoices in Pi, and interbank settlement.
           </p>
@@ -152,6 +182,102 @@ export default function AutonomousBankingPage() {
             <span>Pi-Nexus Core Interbank Bridge</span>
             <span className="font-mono text-emerald-400">Stellar · SWIFT ISO-20022 · Pi Mainnet</span>
           </div>
+        </section>
+      </div>
+
+      {/* PiRC-7 V2 Modules: Credit Line (800+), RWA Insurance (>20% drop), 30-day Auto-Payroll */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-4">
+          <div className="flex items-center gap-2">
+            <CreditCard className="w-5 h-5 text-amber-400" />
+            <h3 className="text-lg font-bold text-white">Autonomous Credit Line</h3>
+          </div>
+          <p className="text-xs text-gray-400">
+            PI SCORE 800+ unlocks {creditLineLimitPi.toLocaleString('en-US')} Pi zero-application credit with auto-repayment from yield.
+          </p>
+          <div className="rounded-lg border border-white/10 bg-[#171C28] p-3 text-xs font-mono tabular-nums">
+            Used: {creditLineUsedPi.toLocaleString('en-US')} / {creditLineLimitPi.toLocaleString('en-US')} Pi
+          </div>
+          <input
+            type="number"
+            min="1"
+            value={creditAmt}
+            onChange={(e) => setCreditAmt(e.target.value)}
+            className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] px-3 text-sm text-white font-mono tabular-nums"
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => setStatusMsg(drawCreditLine(Number(creditAmt)).message)}
+              className="min-h-[44px] rounded-lg bg-amber-500 px-3 text-xs font-semibold text-black hover:bg-amber-400"
+            >
+              Draw Credit
+            </button>
+            <button
+              onClick={() => setStatusMsg(repayCreditLine(Number(creditAmt)).message)}
+              className="min-h-[44px] rounded-lg border border-white/15 px-3 text-xs font-semibold text-white hover:border-amber-400/50"
+            >
+              Auto-Repay
+            </button>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-amber-400" />
+              <h3 className="text-lg font-bold text-white">Autonomous RWA Insurance</h3>
+            </div>
+            <p className="text-xs text-gray-400">
+              Automatically offered on RWA ownership. Smart contract settles parametric claim immediately if valuation drops &gt;20%.
+            </p>
+            <div className="rounded-lg border border-white/10 bg-[#171C28] p-3 text-xs text-gray-300">
+              Insured Pool: <span className="font-semibold text-white">{rwaAssets[0]?.name}</span> · Trigger: &gt;20% Drop
+            </div>
+          </div>
+          <button
+            onClick={() => setStatusMsg(claimRwaInsurance(rwaAssets[0]?.id).message)}
+            className="min-h-[44px] w-full rounded-lg border border-amber-500/40 bg-amber-500/15 px-4 text-xs font-semibold text-amber-300 hover:bg-amber-500/25"
+          >
+            Trigger &gt;20% Drawdown Claim Payout
+          </button>
+        </section>
+
+        <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-4">
+          <div className="flex items-center gap-2">
+            <Users className="w-5 h-5 text-amber-400" />
+            <h3 className="text-lg font-bold text-white">Autonomous 30-Day Payroll</h3>
+          </div>
+          <p className="text-xs text-gray-400">
+            Set employee count &amp; Pi salary; smart contract auto-pays every 30 days with 8% auto-tax calculation.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[11px] text-gray-400 mb-1">Employees</label>
+              <input
+                type="number"
+                min="1"
+                value={payrollCount}
+                onChange={(e) => setPayrollCount(e.target.value)}
+                className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] px-3 text-sm text-white font-mono tabular-nums"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] text-gray-400 mb-1">Pi / Staff</label>
+              <input
+                type="number"
+                min="1"
+                value={payrollEach}
+                onChange={(e) => setPayrollEach(e.target.value)}
+                className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] px-3 text-sm text-white font-mono tabular-nums"
+              />
+            </div>
+          </div>
+          <button
+            onClick={() => setStatusMsg(runAutoPayroll(Number(payrollCount), Number(payrollEach)).message)}
+            className="min-h-[44px] w-full rounded-lg bg-amber-500 px-4 text-xs font-semibold text-black hover:bg-amber-400"
+          >
+            Execute 30-Day Payroll + Auto-Tax
+          </button>
         </section>
       </div>
 

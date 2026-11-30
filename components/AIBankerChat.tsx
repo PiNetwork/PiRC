@@ -1,19 +1,33 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, Send, X } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
 
 export function AIBankerChat() {
-  const { balances, sendPi, buyRwa, startBot, rwaAssets, executeNaturalLanguage } = useEcosystem();
+  const {
+    balances,
+    sendPi,
+    claimDailyUbi,
+    mintStablecoin,
+    executeNaturalLanguage,
+    pendingApprovals,
+  } = useEcosystem();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
     {
       role: 'ai',
-      text: 'Welcome to KOSASIH AI Banker. Try a Quick Action or type a command such as "Send 10 Pi to Mom and stake 50 Pi".',
+      text: 'Welcome to KOSASIH AI Banker (PiRC-21 Guarded). Try "Send 10 Pi to Mom and stake 50 Pi", "Swap 25 Pi to USDT", or "Claim daily UBI".',
     },
   ]);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
+  }, [messages, open]);
 
   const pushAi = (text: string) => {
     setMessages((prev) => [...prev, { role: 'ai', text }]);
@@ -37,12 +51,12 @@ export function AIBankerChat() {
           className="min-h-[48px] flex items-center gap-2 rounded-xl border border-amber-400/50 bg-[#11151E] px-4 py-3 text-sm font-semibold text-amber-300 shadow-xl hover:bg-[#171C28] transition-colors"
         >
           <MessageSquare className="w-4 h-4" />
-          AI Banker
+          AI Banker{pendingApprovals.length > 0 ? ` (${pendingApprovals.length})` : ''}
         </button>
       ) : (
         <div className="w-80 sm:w-96 rounded-xl border border-amber-500/30 bg-[#11151E] shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between border-b border-amber-500/20 px-4 py-3 bg-[#171C28]">
-            <span className="text-sm font-semibold text-amber-300">KOSASIH AI Banker</span>
+            <span className="text-sm font-semibold text-amber-300">KOSASIH AI Banker · PiRC-21</span>
             <button
               onClick={() => setOpen(false)}
               aria-label="Close AI Banker"
@@ -58,9 +72,9 @@ export function AIBankerChat() {
                 const res = sendPi('@pioneer_contact', 10);
                 pushAi(res.message);
               }}
-              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
-              Send Pi
+              Send 10 Pi
             </button>
             <button
               onClick={() =>
@@ -68,31 +82,31 @@ export function AIBankerChat() {
                   `Balances: ${balances.PI.toLocaleString('en-US')} PI · ${balances.USDT.toLocaleString('en-US')} USDT · ${balances.BTC} BTC · ${balances.ETH} ETH · ${balances.GOLD} GOLD`
                 )
               }
-              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
               Check Balance
             </button>
             <button
               onClick={() => {
-                const res = buyRwa(rwaAssets[0].id, 1);
+                const res = claimDailyUbi();
                 pushAi(res.message);
               }}
-              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
-              Buy RWA
+              Claim Daily UBI
             </button>
             <button
               onClick={() => {
-                const res = startBot('Balanced', 50);
+                const res = mintStablecoin('PiUSD', 50);
                 pushAi(res.message);
               }}
-              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
-              Start AI Bot
+              Mint 50 PiUSD
             </button>
           </div>
 
-          <div className="h-52 overflow-y-auto p-3 space-y-2 text-xs">
+          <div ref={listRef} className="h-56 overflow-y-auto p-3 space-y-2 text-xs">
             {messages.map((m, idx) => (
               <div
                 key={idx}

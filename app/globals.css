@@ -2,6 +2,8 @@
 
 :root {
   color-scheme: dark;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --bg-canvas: #090b10;
   --bg-surface: #11151e;
   --bg-elevated: #171c28;

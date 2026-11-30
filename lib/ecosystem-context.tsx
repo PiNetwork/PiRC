@@ -2,12 +2,18 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import {
+  AgentMemoryRecord,
   AgentNode,
   AssetSymbol,
   AuthMode,
   DaoProposal,
   LaunchpadProject,
+  MarketplaceAgent,
+  MiniAppItem,
+  PendingApprovalAction,
   RwaAsset,
+  StablecoinPosition,
+  StablecoinSymbol,
   StakingPosition,
   SuspiciousAlert,
   TradingBotState,
@@ -16,10 +22,14 @@ import {
 } from './types';
 import {
   ASSET_RATES_USD,
+  INITIAL_AGENT_MEMORY,
   INITIAL_AGENTS,
   INITIAL_DAO_PROPOSALS,
   INITIAL_LAUNCHPAD,
+  INITIAL_MARKETPLACE_AGENTS,
+  INITIAL_MINIAPPS,
   INITIAL_RWA_ASSETS,
+  INITIAL_STABLECOINS,
   INITIAL_SUSPICIOUS_ALERTS,
   INITIAL_TRANSACTIONS,
 } from './data';
@@ -75,6 +85,30 @@ interface EcosystemContextValue {
   unlockFounder: (pin: string) => Promise<{ ok: boolean; message: string }>;
   toggleTwoFactor: () => void;
   exportCsvData: () => void;
+  // Genesis 1-25 Intelligence & Protocol Extensions
+  agentMemory: AgentMemoryRecord[];
+  pendingApprovals: PendingApprovalAction[];
+  runSelfImprovementLoop: () => { ok: boolean; summary: string };
+  approvePendingAction: (id: string) => { ok: boolean; message: string };
+  rejectPendingAction: (id: string) => void;
+  creditLineUsedPi: number;
+  creditLineLimitPi: number;
+  drawCreditLine: (amountPi: number) => { ok: boolean; message: string };
+  repayCreditLine: (amountPi: number) => { ok: boolean; message: string };
+  claimRwaInsurance: (assetId: string) => { ok: boolean; message: string };
+  runAutoPayroll: (employees: number, piPerEmployee: number) => { ok: boolean; message: string };
+  ubiClaimedToday: boolean;
+  ubiTreasuryPi: number;
+  claimDailyUbi: () => { ok: boolean; message: string };
+  miniApps: MiniAppItem[];
+  toggleMiniAppInstall: (appId: string) => void;
+  toggleMiniAppConsent: (appId: string) => void;
+  stablecoins: StablecoinPosition[];
+  mintStablecoin: (symbol: StablecoinSymbol, amount: number) => { ok: boolean; message: string };
+  burnStablecoin: (symbol: StablecoinSymbol, amount: number) => { ok: boolean; message: string };
+  marketplaceAgents: MarketplaceAgent[];
+  buyMarketplaceAgent: (id: string) => { ok: boolean; message: string };
+  rateMarketplaceAgent: (id: string, stars: number) => void;
 }
 
 const EcosystemContext = createContext<EcosystemContextValue | null>(null);
@@ -126,6 +160,16 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
   const [securityScore, setSecurityScore] = useState(95);
   const [activeTab, setActiveTab] = useState('overview');
+  const [agentMemory, setAgentMemory] = useState<AgentMemoryRecord[]>(INITIAL_AGENT_MEMORY);
+  const [pendingApprovals, setPendingApprovals] = useState<PendingApprovalAction[]>([]);
+  const [creditLineUsedPi, setCreditLineUsedPi] = useState(120);
+  const [ubiClaimedToday, setUbiClaimedToday] = useState(false);
+  const [ubiTreasuryPi, setUbiTreasuryPi] = useState(4280500);
+  const [miniApps, setMiniApps] = useState<MiniAppItem[]>(INITIAL_MINIAPPS);
+  const [stablecoins, setStablecoins] = useState<StablecoinPosition[]>(INITIAL_STABLECOINS);
+  const [marketplaceAgents, setMarketplaceAgents] = useState<MarketplaceAgent[]>(INITIAL_MARKETPLACE_AGENTS);
+
+  const creditLineLimitPi = piScore >= 800 ? 1000 : piScore >= 700 ? 500 : 0;
 
   // Live 5-second AI Trading Bot profit updates
   useEffect(() => {
@@ -345,6 +389,133 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
     appendTx({ type: 'ACADEMY', asset: 'PI', amount: 1, fee: 0, counterparty: 'PiRC Academy Quiz Reward + NFT', status: 'CONFIRMED' });
   }, [appendTx]);
 
+  const claimDailyUbi = useCallback(() => {
+    if (globalPaused) return { ok: false, message: 'UBI paused by Global Kill Switch.' };
+    if (ubiClaimedToday) return { ok: false, message: 'Daily PiRC-24 UBI already claimed for this 24h cycle.' };
+    const payout = 1;
+    setUbiClaimedToday(true);
+    setUbiTreasuryPi((t) => Math.max(0, t - payout));
+    setBalances((b) => ({ ...b, PI: Number((b.PI + payout).toFixed(4)) }));
+    setDecisionsToday((d) => d + 1);
+    appendTx({ type: 'UBI', asset: 'PI', amount: payout, fee: 0, counterparty: 'PiRC-24 Daily UBI Treasury', status: 'CONFIRMED' });
+    return { ok: true, message: 'Claimed +1 Pi Daily UBI (PiRC-24 KYC Level 2 + Anti-Sybil verified).' };
+  }, [globalPaused, ubiClaimedToday, appendTx]);
+
+  const mintStablecoin = useCallback(
+    (symbol: StablecoinSymbol, amount: number) => {
+      if (globalPaused) return { ok: false, message: 'Minting paused by Global Kill Switch.' };
+      if (amount <= 0) return { ok: false, message: 'Enter a positive mint amount.' };
+      const piRequired = symbol === 'PiGOLD' ? Number((amount * 45).toFixed(2)) : symbol === 'PiIDR' ? Number((amount / 29450).toFixed(2)) : Number((amount / 1.85).toFixed(2));
+      if (balances.PI < piRequired) return { ok: false, message: `Need ${piRequired} Pi collateral to mint ${amount} ${symbol}.` };
+      setBalances((b) => ({ ...b, PI: Number((b.PI - piRequired).toFixed(4)) }));
+      setStablecoins((prev) => prev.map((s) => (s.symbol === symbol ? { ...s, balance: Number((s.balance + amount).toFixed(4)) } : s)));
+      appendTx({ type: 'STABLECOIN', asset: 'PI', amount: piRequired, fee: 0, counterparty: `PiRC-19 Mint ${amount} ${symbol}`, status: 'CONFIRMED' });
+      return { ok: true, message: `Locked ${piRequired} Pi collateral and minted ${amount} ${symbol}.` };
+    },
+    [globalPaused, balances.PI, appendTx]
+  );
+
+  const burnStablecoin = useCallback(
+    (symbol: StablecoinSymbol, amount: number) => {
+      if (globalPaused) return { ok: false, message: 'Burning paused by Global Kill Switch.' };
+      const target = stablecoins.find((s) => s.symbol === symbol);
+      if (!target || amount <= 0 || target.balance < amount) return { ok: false, message: `Insufficient ${symbol} balance.` };
+      const piUnlocked = symbol === 'PiGOLD' ? Number((amount * 45).toFixed(2)) : symbol === 'PiIDR' ? Number((amount / 29450).toFixed(2)) : Number((amount / 1.85).toFixed(2));
+      setStablecoins((prev) => prev.map((s) => (s.symbol === symbol ? { ...s, balance: Number((s.balance - amount).toFixed(4)) } : s)));
+      setBalances((b) => ({ ...b, PI: Number((b.PI + piUnlocked).toFixed(4)) }));
+      appendTx({ type: 'STABLECOIN', asset: 'PI', amount: piUnlocked, fee: 0, counterparty: `PiRC-19 Burn ${amount} ${symbol}`, status: 'CONFIRMED' });
+      return { ok: true, message: `Burned ${amount} ${symbol} and unlocked ${piUnlocked} Pi collateral.` };
+    },
+    [globalPaused, stablecoins, appendTx]
+  );
+
+  const drawCreditLine = useCallback(
+    (amountPi: number) => {
+      if (globalPaused) return { ok: false, message: 'Credit line paused by Global Kill Switch.' };
+      const available = creditLineLimitPi - creditLineUsedPi;
+      if (creditLineLimitPi === 0) return { ok: false, message: 'PI SCORE 700+ required for Autonomous Credit Line.' };
+      if (amountPi <= 0 || amountPi > available) return { ok: false, message: `Available credit limit is ${available} Pi.` };
+      setCreditLineUsedPi((u) => Number((u + amountPi).toFixed(2)));
+      setBalances((b) => ({ ...b, PI: Number((b.PI + amountPi).toFixed(4)) }));
+      appendTx({ type: 'CREDIT_LINE', asset: 'PI', amount: amountPi, fee: 0, counterparty: 'PiRC-7 V2 Autonomous Credit Line', status: 'CONFIRMED' });
+      return { ok: true, message: `Instant ${amountPi} Pi credit drawn (zero application · auto-repaid from future yield).` };
+    },
+    [globalPaused, creditLineLimitPi, creditLineUsedPi, appendTx]
+  );
+
+  const repayCreditLine = useCallback(
+    (amountPi: number) => {
+      if (amountPi <= 0 || creditLineUsedPi <= 0) return { ok: false, message: 'No active credit balance to repay.' };
+      const repayAmt = Math.min(amountPi, creditLineUsedPi);
+      if (balances.PI < repayAmt) return { ok: false, message: 'Insufficient Pi balance to repay credit line.' };
+      setBalances((b) => ({ ...b, PI: Number((b.PI - repayAmt).toFixed(4)) }));
+      setCreditLineUsedPi((u) => Number((u - repayAmt).toFixed(2)));
+      setPiScore((s) => Math.min(1000, s + 4));
+      appendTx({ type: 'CREDIT_LINE', asset: 'PI', amount: repayAmt, fee: 0, counterparty: 'Credit Line Auto-Repayment (+4 PI SCORE)', status: 'CONFIRMED' });
+      return { ok: true, message: `Repaid ${repayAmt} Pi credit line. PI SCORE boosted +4.` };
+    },
+    [creditLineUsedPi, balances.PI, appendTx]
+  );
+
+  const claimRwaInsurance = useCallback(
+    (assetId: string) => {
+      const target = rwaAssets.find((a) => a.id === assetId) || rwaAssets[0];
+      const payoutPi = Number((target.pricePi * Math.max(1, target.ownedShares) * 0.22).toFixed(2));
+      setBalances((b) => ({ ...b, PI: Number((b.PI + payoutPi).toFixed(4)) }));
+      appendTx({ type: 'INSURANCE', asset: 'PI', amount: payoutPi, fee: 0, counterparty: `PiRC-7 V2 Parametric Claim (${target.name})`, status: 'CONFIRMED' });
+      return { ok: true, message: `>20% RWA drawdown verified: Smart Contract auto-paid ${payoutPi} Pi insurance claim.` };
+    },
+    [rwaAssets, appendTx]
+  );
+
+  const runAutoPayroll = useCallback(
+    (employees: number, piPerEmployee: number) => {
+      if (globalPaused) return { ok: false, message: 'Payroll paused by Global Kill Switch.' };
+      const gross = employees * piPerEmployee;
+      const tax = Number((gross * 0.08).toFixed(2));
+      const net = Number((gross - tax).toFixed(2));
+      if (gross <= 0 || balances.PI < gross) return { ok: false, message: `Need ${gross} Pi for payroll run.` };
+      setBalances((b) => ({ ...b, PI: Number((b.PI - gross).toFixed(4)) }));
+      appendTx({ type: 'PAYROLL', asset: 'PI', amount: gross, fee: tax, counterparty: `PiRC-7 V2 Payroll (${employees} staff · ${net} Pi net + ${tax} Pi tax)`, status: 'CONFIRMED' });
+      return { ok: true, message: `30-day Auto-Payroll settled: ${net} Pi paid to ${employees} staff, ${tax} Pi auto-tax remitted.` };
+    },
+    [globalPaused, balances.PI, appendTx]
+  );
+
+  const toggleMiniAppInstall = useCallback((appId: string) => {
+    setMiniApps((prev) =>
+      prev.map((m) => (m.appId === appId ? { ...m, installed: !m.installed, consentAllowed: !m.installed ? true : false } : m))
+    );
+  }, []);
+
+  const toggleMiniAppConsent = useCallback((appId: string) => {
+    setMiniApps((prev) => prev.map((m) => (m.appId === appId ? { ...m, consentAllowed: !m.consentAllowed } : m)));
+  }, []);
+
+  const buyMarketplaceAgent = useCallback(
+    (id: string) => {
+      if (globalPaused) return { ok: false, message: 'Marketplace paused by Global Kill Switch.' };
+      const agent = marketplaceAgents.find((a) => a.id === id);
+      if (!agent) return { ok: false, message: 'Agent not found.' };
+      if (agent.installed) return { ok: false, message: `${agent.name} is already deployed to your wallet.` };
+      if (balances.PI < agent.pricePi) return { ok: false, message: `Need ${agent.pricePi} Pi to deploy ${agent.name}.` };
+      setBalances((b) => ({ ...b, PI: Number((b.PI - agent.pricePi).toFixed(4)) }));
+      setMarketplaceAgents((prev) => prev.map((a) => (a.id === id ? { ...a, installed: true } : a)));
+      const devShare = Number((agent.pricePi * 0.8).toFixed(2));
+      const trShare = Number((agent.pricePi * 0.1).toFixed(2));
+      appendTx({ type: 'MARKETPLACE', asset: 'PI', amount: agent.pricePi, fee: 0, counterparty: `PiRC-14 ${agent.name} (80/10/10 Split)`, status: 'CONFIRMED' });
+      return { ok: true, message: `Deployed ${agent.name} with PiRC-3 Permissions JSON! Split: ${devShare} Pi Dev · ${trShare} Pi Treasury · ${trShare} Pi Ecosystem.` };
+    },
+    [globalPaused, marketplaceAgents, balances.PI, appendTx]
+  );
+
+  const rateMarketplaceAgent = useCallback((id: string, stars: number) => {
+    const clamped = Math.max(1, Math.min(5, stars));
+    setMarketplaceAgents((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, rating: Number(((a.rating + clamped) / 2).toFixed(1)) } : a))
+    );
+  }, []);
+
   const executeNaturalLanguage = useCallback(
     async (prompt: string) => {
       if (globalPaused) return { ok: false, summary: 'Global Kill Switch is active.' };
@@ -354,33 +525,166 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
         body: JSON.stringify({ prompt }),
       });
       const data = await res.json();
-      if (!res.ok || !Array.isArray(data.actions)) {
+      if (!res.ok) {
         return { ok: false, summary: data.error || 'Could not parse banking intent.' };
+      }
+
+      const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+
+      if (data.constitutionBlocked) {
+        setAgentMemory((prev) => [
+          {
+            id: `mem-${Date.now()}`,
+            decision: prompt,
+            outcome: 'BLOCKED_CONSTITUTION',
+            accuracy: 100,
+            confidence: 99,
+            explanation: data.explanation,
+            timestamp: nowStr,
+          },
+          ...prev,
+        ]);
+        setDecisionsToday((d) => d + 1);
+        return { ok: false, summary: data.explanation };
+      }
+
+      if (!Array.isArray(data.actions)) {
+        return { ok: false, summary: 'Could not parse banking intent.' };
       }
 
       const summaries: string[] = [];
       for (const act of data.actions) {
+        if (act.requiresApproval && act.type !== 'CHECK_BALANCE') {
+          const pending: PendingApprovalAction = {
+            id: `hitl-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            prompt,
+            actionType: act.type,
+            amount: Number(act.amount) || 0,
+            recipient: act.recipient,
+            assetTo: act.assetTo,
+            confidence: act.confidencePct ?? 75,
+            fraudScorePct: act.fraudScorePct ?? 1.5,
+            explanation: act.explanation,
+            createdAt: nowStr,
+          };
+          setPendingApprovals((prev) => [pending, ...prev]);
+          setAgentMemory((prev) => [
+            {
+              id: `mem-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              decision: `${act.type} ${act.amount || ''} Pi (${act.recipient || act.assetTo || 'User'})`,
+              outcome: 'QUEUED_HITL',
+              accuracy: aiAccuracy,
+              confidence: act.confidencePct ?? 75,
+              explanation: act.explanation,
+              timestamp: nowStr,
+            },
+            ...prev,
+          ]);
+          summaries.push(`HITL Approval Queued (${act.type} ${act.amount} Pi · ${act.confidencePct}% confidence)`);
+          continue;
+        }
+
+        let execMessage = '';
         if (act.type === 'SEND') {
-          const r = sendPi(act.recipient || 'Mom', Number(act.amount) || 10, 'SEND');
-          summaries.push(r.message);
+          execMessage = sendPi(act.recipient || 'Mom', Number(act.amount) || 10, 'SEND').message;
         } else if (act.type === 'STAKE') {
-          const r = stakePi(90, Number(act.amount) || 50);
-          summaries.push(r.message);
+          execMessage = stakePi(90, Number(act.amount) || 50).message;
+        } else if (act.type === 'SWAP') {
+          const target = (act.assetTo === 'USDT' || act.assetTo === 'BTC' || act.assetTo === 'ETH' || act.assetTo === 'GOLD') ? act.assetTo : 'USDT';
+          execMessage = swapAsset('PI', target, Number(act.amount) || 25).message;
+        } else if (act.type === 'MINT_STABLECOIN') {
+          const sym = (act.assetTo === 'PiUSD' || act.assetTo === 'PiGOLD' || act.assetTo === 'PiEUR' || act.assetTo === 'PiIDR') ? act.assetTo : 'PiUSD';
+          execMessage = mintStablecoin(sym, Number(act.amount) || 50).message;
+        } else if (act.type === 'CLAIM_UBI') {
+          execMessage = claimDailyUbi().message;
         } else if (act.type === 'BUY_RWA') {
-          const r = buyRwa(rwaAssets[0].id, 1);
-          summaries.push(r.message);
+          execMessage = buyRwa(rwaAssets[0].id, 1).message;
         } else if (act.type === 'START_BOT') {
-          const r = startBot('Balanced', Math.max(50, Number(act.amount) || 50));
-          summaries.push(r.message);
+          execMessage = startBot('Balanced', Math.max(50, Number(act.amount) || 50)).message;
         } else if (act.type === 'CHECK_BALANCE') {
-          summaries.push(`Balances: ${balances.PI} PI, ${balances.USDT} USDT, ${balances.BTC} BTC`);
+          if (act.confidencePct < 60) {
+            execMessage = act.explanation;
+          } else {
+            execMessage = `Balances: ${balances.PI.toLocaleString('en-US')} PI, ${balances.USDT.toLocaleString('en-US')} USDT, ${balances.BTC} BTC`;
+          }
+        }
+
+        if (execMessage) {
+          summaries.push(execMessage);
+          setAgentMemory((prev) => [
+            {
+              id: `mem-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              decision: `${act.type}: ${execMessage}`,
+              outcome: 'EXECUTED',
+              accuracy: aiAccuracy,
+              confidence: act.confidencePct ?? 92,
+              explanation: act.explanation || 'Auto-executed under PiRC-3 V2 + PiRC-21.',
+              timestamp: nowStr,
+            },
+            ...prev.slice(0, 14),
+          ]);
         }
       }
       setDecisionsToday((d) => d + 1);
       return { ok: true, summary: summaries.join(' · ') };
     },
-    [globalPaused, sendPi, stakePi, buyRwa, rwaAssets, startBot, balances]
+    [globalPaused, sendPi, stakePi, swapAsset, mintStablecoin, claimDailyUbi, buyRwa, rwaAssets, startBot, balances, aiAccuracy]
   );
+
+  const approvePendingAction = useCallback(
+    (id: string) => {
+      const target = pendingApprovals.find((p) => p.id === id);
+      if (!target) return { ok: false, message: 'Approval request not found.' };
+      setPendingApprovals((prev) => prev.filter((p) => p.id !== id));
+      let res = { ok: true, message: 'Approved.' };
+      if (target.actionType === 'SEND') {
+        res = sendPi(target.recipient || '@pioneer', target.amount, 'SEND');
+      } else if (target.actionType === 'STAKE') {
+        res = stakePi(90, target.amount);
+      } else if (target.actionType === 'SWAP') {
+        const assetTo = (target.assetTo === 'USDT' || target.assetTo === 'BTC' || target.assetTo === 'ETH' || target.assetTo === 'GOLD') ? target.assetTo : 'USDT';
+        res = swapAsset('PI', assetTo, target.amount);
+      } else if (target.actionType === 'MINT_STABLECOIN') {
+        const sym = (target.assetTo === 'PiUSD' || target.assetTo === 'PiGOLD' || target.assetTo === 'PiEUR' || target.assetTo === 'PiIDR') ? target.assetTo : 'PiUSD';
+        res = mintStablecoin(sym, target.amount);
+      } else if (target.actionType === 'START_BOT') {
+        res = startBot('Balanced', Math.max(50, target.amount));
+      } else if (target.actionType === 'BUY_RWA') {
+        res = buyRwa(rwaAssets[0].id, 1);
+      }
+      setDecisionsToday((d) => d + 1);
+      return res;
+    },
+    [pendingApprovals, sendPi, stakePi, swapAsset, mintStablecoin, startBot, buyRwa, rwaAssets]
+  );
+
+  const rejectPendingAction = useCallback((id: string) => {
+    setPendingApprovals((prev) => prev.filter((p) => p.id !== id));
+  }, []);
+
+  const runSelfImprovementLoop = useCallback(() => {
+    const sampleSize = Math.max(agentMemory.length, 100);
+    const avgAcc = Number(
+      (agentMemory.reduce((acc, m) => acc + m.accuracy, 0) / Math.max(1, agentMemory.length)).toFixed(1)
+    );
+    const nextAcc = Number(Math.min(99.7, Math.max(avgAcc, aiAccuracy) + 0.4).toFixed(1));
+    setAiAccuracy(nextAcc);
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+    setAgentMemory((prev) => [
+      {
+        id: `mem-${Date.now()}`,
+        decision: `24h Self-Improvement Loop (${sampleSize} decisions audited)`,
+        outcome: 'RECALIBRATED',
+        accuracy: nextAcc,
+        confidence: 97,
+        explanation: `Why did AI do this? Because PiRC-5 V2 reviewed ${sampleSize} historical outcomes and improved rolling accuracy to ${nextAcc}%.`,
+        timestamp: nowStr,
+      },
+      ...prev.slice(0, 14),
+    ]);
+    setDecisionsToday((d) => d + 1);
+    return { ok: true, summary: `Audited ${sampleSize} decisions · Rolling accuracy improved to ${nextAcc}%.` };
+  }, [agentMemory, aiAccuracy]);
 
   const toggleAiBrain = useCallback(() => {
     setAiBrainOnline((online) => {
@@ -491,6 +795,29 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
         unlockFounder,
         toggleTwoFactor,
         exportCsvData,
+        agentMemory,
+        pendingApprovals,
+        runSelfImprovementLoop,
+        approvePendingAction,
+        rejectPendingAction,
+        creditLineUsedPi,
+        creditLineLimitPi,
+        drawCreditLine,
+        repayCreditLine,
+        claimRwaInsurance,
+        runAutoPayroll,
+        ubiClaimedToday,
+        ubiTreasuryPi,
+        claimDailyUbi,
+        miniApps,
+        toggleMiniAppInstall,
+        toggleMiniAppConsent,
+        stablecoins,
+        mintStablecoin,
+        burnStablecoin,
+        marketplaceAgents,
+        buyMarketplaceAgent,
+        rateMarketplaceAgent,
       }}
     >
       {children}

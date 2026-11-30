@@ -2,6 +2,8 @@ export type AuthMode = 'guest' | 'demo' | 'pi';
 
 export type AssetSymbol = 'PI' | 'USDT' | 'BTC' | 'ETH' | 'GOLD';
 
+export type StablecoinSymbol = 'PiUSD' | 'PiGOLD' | 'PiEUR' | 'PiIDR';
+
 export interface WalletBalances {
   PI: number;
   USDT: number;
@@ -27,7 +29,13 @@ export interface TransactionRecord {
     | 'BOT_PROFIT'
     | 'LAUNCHPAD'
     | 'ACADEMY'
-    | 'INVOICE';
+    | 'INVOICE'
+    | 'UBI'
+    | 'STABLECOIN'
+    | 'CREDIT_LINE'
+    | 'PAYROLL'
+    | 'INSURANCE'
+    | 'MARKETPLACE';
   asset: AssetSymbol;
   amount: number;
   fee: number;
@@ -105,4 +113,61 @@ export interface SuspiciousAlert {
   confidence: number;
   amountPi: number;
   status: 'AUTO_BLOCKED' | 'FROZEN' | 'FLAGGED' | 'CLEARED';
+}
+
+export interface AgentMemoryRecord {
+  id: string;
+  decision: string;
+  outcome: 'EXECUTED' | 'QUEUED_HITL' | 'BLOCKED_CONSTITUTION' | 'RECALIBRATED';
+  accuracy: number;
+  confidence: number;
+  explanation: string;
+  timestamp: string;
+}
+
+export interface PendingApprovalAction {
+  id: string;
+  prompt: string;
+  actionType: 'SEND' | 'STAKE' | 'SWAP' | 'BUY_RWA' | 'START_BOT' | 'MINT_STABLECOIN';
+  amount: number;
+  recipient?: string;
+  assetTo?: AssetSymbol | StablecoinSymbol;
+  confidence: number;
+  fraudScorePct: number;
+  explanation: string;
+  createdAt: string;
+}
+
+export interface MiniAppItem {
+  appId: string;
+  name: string;
+  category: 'Banking' | 'Shop' | 'Travel' | 'Academy' | 'Games';
+  developer: string;
+  auditScore: number;
+  description: string;
+  installed: boolean;
+  consentAllowed: boolean;
+  dataType: string;
+}
+
+export interface StablecoinPosition {
+  symbol: StablecoinSymbol;
+  pegLabel: string;
+  balance: number;
+  reservesBacked: string;
+  pegDeviationBps: number;
+  lastProofTs: string;
+}
+
+export interface MarketplaceAgent {
+  id: string;
+  name: string;
+  agentType: 'TRADING' | 'BANKING' | 'COMPLIANCE' | 'CUSTOMER' | 'TREASURY';
+  description: string;
+  developer: string;
+  pricePi: number;
+  isSubscription: boolean;
+  auditScore: number;
+  rating: number;
+  installed: boolean;
 }

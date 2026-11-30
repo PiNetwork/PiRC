@@ -12,9 +12,11 @@ import { TradingCopyTab } from '@/components/tabs/TradingCopyTab';
 import { RemittanceCentralBankTab } from '@/components/tabs/RemittanceCentralBankTab';
 import { DaoLaunchpadAcademyTab } from '@/components/tabs/DaoLaunchpadAcademyTab';
 import { SecurityFounderTab } from '@/components/tabs/SecurityFounderTab';
+import { GenesisSuperAppTab } from '@/components/tabs/GenesisSuperAppTab';
 
 const TABS = [
   { id: 'overview', label: 'Dashboard & Wallet' },
+  { id: 'genesis', label: 'Super App, UBI & Stablecoins' },
   { id: 'staking', label: 'Staking & Exchange' },
   { id: 'rwa', label: 'RWA Marketplace' },
   { id: 'trading', label: 'AI Trading & Copy' },
@@ -121,6 +123,7 @@ export default function HomePage() {
 
       {/* Active Tab Content */}
       {activeTab === 'overview' && <WalletOverviewTab />}
+      {activeTab === 'genesis' && <GenesisSuperAppTab />}
       {activeTab === 'staking' && <StakingExchangeTab />}
       {activeTab === 'rwa' && <RwaMarketplaceTab />}
       {activeTab === 'trading' && <TradingCopyTab />}
