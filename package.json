@@ -1,0 +1,14 @@
+{
+  "name": "pirc",
+  "version": "2.1.0",
+  "private": true,
+  "workspaces": [
+    "pirc-dashboard"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=pirc-dashboard",
+    "build": "npm run build --workspace=pirc-dashboard",
+    "start": "npm run start --workspace=pirc-dashboard",
+    "lint": "node --check pirc-dashboard/server/server.js"
+  }
+}

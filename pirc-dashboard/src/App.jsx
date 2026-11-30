@@ -10,7 +10,6 @@ import { useROS } from './hooks/useROS';
 function App() {
   const { ros, connected } = useROS('ws://localhost:9090');
   const [activeRobot, setActiveRobot] = useState('pirc-01');
-  const [videoStream, setVideoStream] = useState(null);
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">

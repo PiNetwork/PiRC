@@ -6,27 +6,49 @@ export function useROS(websocketUrl) {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const rosInstance = new ROSLIB.Ros({
-      url: websocketUrl
-    });
+    if (!websocketUrl) return;
 
-    rosInstance.on('connection', () => {
-      setConnected(true);
-      setRos(rosInstance);
-    });
-
-    rosInstance.on('error', (error) => {
-      console.error('ROS Error:', error);
-      setConnected(false);
-    });
-
-    rosInstance.on('close', () => {
+    // Avoid mixed-content SecurityError when served over HTTPS with ws://localhost
+    if (
+      typeof window !== 'undefined' &&
+      window.location.protocol === 'https:' &&
+      websocketUrl.startsWith('ws://')
+    ) {
       setConnected(false);
       setRos(null);
-    });
+      return;
+    }
+
+    let rosInstance;
+    try {
+      rosInstance = new ROSLIB.Ros({
+        url: websocketUrl
+      });
+
+      rosInstance.on('connection', () => {
+        setConnected(true);
+        setRos(rosInstance);
+      });
+
+      rosInstance.on('error', () => {
+        setConnected(false);
+      });
+
+      rosInstance.on('close', () => {
+        setConnected(false);
+        setRos(null);
+      });
+    } catch {
+      setConnected(false);
+      setRos(null);
+    }
 
     return () => {
-      rosInstance.close();
+      try {
+        rosInstance?.close();
+      } catch {
+        // Ignore close errors when offline
+      }
     };
   }, [websocketUrl]);
 
