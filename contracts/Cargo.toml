@@ -17,6 +17,9 @@ members = [
     "agi-os",
     "neural",
     "dream-economy",
+    "health",
+    "eternal-treasury",
+    "time-capsule",
 ]
 
 [workspace.dependencies]
