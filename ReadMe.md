@@ -1,3 +1,8 @@
+Forked from: https://github.com/PiNetwork/PiRC
+This repo contains KOSASIH's proposals (PiRC-1 to PiRC-10).
+Original PiRC format and license retained.
+Not affiliated with Pi Core Team, but submitted for review.
+
 # 🚀 PiRC 2.1.0 - Chat-Controlled Pi Robots
 
 
