@@ -5,6 +5,6 @@ export async function GET() {
     status: 'ok',
     service: 'kosasih-pirc-ecosystem',
     uptime: '99.99%',
-    pircStandards: 'PiRC-1 through PiRC-10',
+    pircStandards: 'PiRC-1 through PiRC-25',
   });
 }

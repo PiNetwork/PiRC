@@ -14,7 +14,7 @@ const MODAL_COPY: Record<string, { title: string; body: string }> = {
   },
   Terms: {
     title: 'Terms of Service',
-    body: 'Trading, copy trading, and Launchpad participation involve risk. Past performance does not guarantee future results. Non-custodial settlement governed by PiRC 1-10.',
+    body: 'Trading, copy trading, and Launchpad participation involve risk. Past performance does not guarantee future results. Non-custodial settlement governed by PiRC 1-25.',
   },
   Contact: {
     title: 'Contact KOSASIH Ecosystem',
