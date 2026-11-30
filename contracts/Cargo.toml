@@ -8,6 +8,9 @@ members = [
     "quantum-wallet",
     "treasury",
     "ai-marketplace",
+    "stablecoin",
+    "metaverse",
+    "super-app",
 ]
 
 [workspace.dependencies]

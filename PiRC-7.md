@@ -3,8 +3,9 @@
 - **PiRC Number**: 7
 - **Title**: Autonomous Banking Network Protocol
 - **Author**: KOSASIH
-- **Status**: Draft
+- **Status**: Draft - Upgraded V2
 - **Created**: 2026-11-30
+- **Updated**: 2026-11-30
 - **Category**: Standards Track (Autonomous Banking)
 
 ## Abstract
@@ -24,6 +25,22 @@ To serve 100M+ Pioneers across 50+ countries with 99.99% uptime, core banking wo
 - **Auto-Validation**: Nodes validate transactions autonomously and fire `Mainnet Trigger` when predefined conditions are met.
 - **Human Override**: Founder always retains Global Kill Switch (`[Pause All]`, `[Resume]`).
 - **Uptime Target**: `99.99%`.
+
+### Autonomous Credit Line
+
+- Pioneers with **PI SCORE 800+** qualify automatically for an on-chain credit line up to **1,000 Pi**.
+- **Zero Manual Application**: Credit availability activates dynamically from verified PiRC-8 PI SCORE telemetry.
+- **Auto-Repayment**: Principal and accrued terms are automatically repaid via smart-contract splits from future incoming Pi revenues.
+
+### Autonomous Insurance
+
+- Whenever a Pioneer purchases a tokenized RWA (PiRC-4), parametric downside coverage is **auto-offered** at checkout.
+- If the RWA valuation drops by **>20%** below insured reference price, the smart contract automatically settles and pays the insurance claim to the holder's Pi Wallet.
+
+### Autonomous Payroll
+
+- Businesses can register recurring employee payroll schedules on-chain.
+- The Smart Contract automatically pays employees in Pi every **30 days** with built-in **auto-tax calculation** and auditable withholding remittance.
 
 ## Rationale
 

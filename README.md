@@ -1,6 +1,6 @@
 # KOSASIH PiRC - Pi Requests for Comment
 
-KOSASIH PiRC - Pi Requests for Comment by KOSASIH. Forked from [PiNetwork/PiRC](https://github.com/PiNetwork/PiRC). Super Intelligence, Hyper-Intelligence, Autonomous Banking, Quantum, RWA, Cross-Chain, DAO, CBDC. Not affiliated with Pi Core Team, submitted for review.
+KOSASIH PiRC 1-20 - Complete Protocol Suite for Pi Network: Super Intelligence, Hyper-Intelligence, Autonomous Banking, Quantum, RWA, Cross-Chain, DAO, CBDC, Metaverse, Stablecoin. Forked from [PiNetwork/PiRC](https://github.com/PiNetwork/PiRC). Not affiliated with Pi Core Team, submitted for review.
 
 ## Proposals
 
@@ -21,6 +21,11 @@ KOSASIH PiRC - Pi Requests for Comment by KOSASIH. Forked from [PiNetwork/PiRC](
 | [13](PiRC-13.md) | Autonomous Treasury Standard | Draft |
 | [14](PiRC-14.md) | Pi AI Marketplace Standard | Draft |
 | [15](PiRC-15.md) | Pi Global Identity & Compliance Standard | Draft |
+| [16](PiRC-16.md) | Pi Super App Protocol Standard | Draft |
+| [17](PiRC-17.md) | Pi Metaverse Identity & Asset Standard | Draft |
+| [18](PiRC-18.md) | Pi AI Governance & Safety Standard | Draft |
+| [19](PiRC-19.md) | Pi Global Stablecoin Standard | Draft |
+| [20](PiRC-20.md) | Pi Open Data & Interoperability Standard | Draft |
 
 ## Reference Implementations (Rust Soroban)
 
@@ -31,6 +36,9 @@ KOSASIH PiRC - Pi Requests for Comment by KOSASIH. Forked from [PiNetwork/PiRC](
 - [`contracts/quantum-wallet/lib.rs`](contracts/quantum-wallet/lib.rs) — PiRC-11 Quantum Pi Wallet Standard
 - [`contracts/treasury/lib.rs`](contracts/treasury/lib.rs) — PiRC-13 Autonomous Treasury Standard
 - [`contracts/ai-marketplace/lib.rs`](contracts/ai-marketplace/lib.rs) — PiRC-14 Pi AI Marketplace Standard
+- [`contracts/super-app/lib.rs`](contracts/super-app/lib.rs) — PiRC-16 Pi Super App Protocol Standard
+- [`contracts/metaverse/lib.rs`](contracts/metaverse/lib.rs) — PiRC-17 Pi Metaverse Identity & Asset Standard
+- [`contracts/stablecoin/lib.rs`](contracts/stablecoin/lib.rs) — PiRC-19 Pi Global Stablecoin Standard
 
 ## Copyright
 

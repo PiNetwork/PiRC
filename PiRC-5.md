@@ -3,8 +3,9 @@
 - **PiRC Number**: 5
 - **Title**: Super Intelligence Banking Protocol
 - **Author**: KOSASIH
-- **Status**: Draft
+- **Status**: Draft - Upgraded V2
 - **Created**: 2026-11-30
+- **Updated**: 2026-11-30
 - **Category**: Standards Track (Super Intelligence)
 
 ## Abstract
@@ -38,6 +39,24 @@ Five specialized autonomous agents coordinate all banking operations:
 - **Natural Language**: Parses multi-intent commands such as `"Send 10 Pi to Mom and stake 50 Pi"` into 2 atomic transactions.
 - **Self-Learning**: Every settled transaction feeds back into the model, improving Win Rate daily, stored in the `hyper_core` module.
 - **Dashboard Data**: Exposes `Brain Status`, `Accuracy %`, and `Decisions Today`.
+
+### Agent Memory
+
+- Every Agent MUST maintain persistent long-term memory of past decisions for deterministic self-audit and recall.
+- Each memory record MUST store: `{decision, outcome, accuracy, timestamp}`.
+- Historical memory entries are indexed by context hash and queried to improve future multi-agent decisions.
+
+### Self-Improvement Loop
+
+- Every **24 hours**, each Agent reviews its last **100 decisions** stored in Agent Memory.
+- The loop calculates rolling decision `accuracy`.
+- If rolling `accuracy < 80%`, the Agent automatically recalibrates its strategy parameters and logs an immutable improvement report on-chain.
+
+### Human-in-the-Loop Threshold
+
+- **Confidence < 60%**: Agent MUST pause execution and ask the human Pioneer for explicit approval.
+- **Confidence 60–90%**: Agent auto-executes via Soroban and sends a real-time notification with explanation.
+- **Confidence > 90%**: Agent auto-executes silently under active PiRC-3 permissions.
 
 ## Rationale
 
