@@ -32,7 +32,7 @@ export function StakingExchangeTab() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-white">Pi Network Staking (Auto-Paid Every 24h)</h2>
-            <p className="text-sm text-gray-400">Available: {balances.PI.toLocaleString()} PI</p>
+            <p className="text-sm text-gray-400">Available: {balances.PI.toLocaleString('en-US')} PI</p>
           </div>
           <button
             onClick={() => {

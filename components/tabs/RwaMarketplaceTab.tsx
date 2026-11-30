@@ -66,7 +66,7 @@ export function RwaMarketplaceTab() {
                 <div>
                   <div className="text-xs text-gray-400">Available</div>
                   <div className="font-semibold text-white font-mono tabular-nums">
-                    {asset.availableShares.toLocaleString()}
+                    {asset.availableShares.toLocaleString('en-US')}
                   </div>
                 </div>
               </div>

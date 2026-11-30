@@ -90,7 +90,7 @@ export default function SuperIntelligencePage() {
           <div className="rounded-lg border border-white/10 bg-[#171C28] p-4">
             <div className="text-xs text-gray-400">Decisions Today</div>
             <div className="mt-1 text-xl font-bold text-white font-mono tabular-nums">
-              {decisionsToday.toLocaleString()}
+              {decisionsToday.toLocaleString('en-US')}
             </div>
           </div>
           <div className="rounded-lg border border-white/10 bg-[#171C28] p-4">

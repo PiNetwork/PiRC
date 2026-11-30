@@ -105,7 +105,7 @@ export function TradingCopyTab() {
                   <span className="font-mono font-bold text-emerald-400 tabular-nums">{tr.roi}</span>
                 </div>
                 <div className="text-xs text-gray-400">
-                  {tr.strategy} · Win Rate {tr.winRate} · {tr.followers.toLocaleString()} copiers
+                  {tr.strategy} · Win Rate {tr.winRate} · {tr.followers.toLocaleString('en-US')} copiers
                 </div>
                 <button
                   onClick={() => toggleCopyTrader(tr.handle)}

@@ -15,7 +15,7 @@ export function RemittanceCentralBankTab() {
   const [remitStatus, setRemitStatus] = useState<string | null>(null);
 
   const selectedCorridor = REMITTANCE_CORRIDORS.find((c) => c.country === country) || REMITTANCE_CORRIDORS[0];
-  const converted = ((Number(amount) || 0) * selectedCorridor.ratePerPi).toLocaleString(undefined, {
+  const converted = ((Number(amount) || 0) * selectedCorridor.ratePerPi).toLocaleString('en-US', {
     maximumFractionDigits: 2,
   });
 

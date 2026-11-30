@@ -41,7 +41,7 @@ export function WalletOverviewTab() {
           <div>
             <p className="text-sm text-gray-400">Multi-Chain Sovereign Wallet · {walletAddress}</p>
             <h2 className="mt-1 text-3xl font-bold text-white tabular-nums">
-              ${totalUsd.toLocaleString(undefined, { maximumFractionDigits: 2 })} USD
+              ${totalUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USD
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -93,10 +93,10 @@ export function WalletOverviewTab() {
             <div key={item.sym} className="rounded-lg border border-white/10 bg-[#171C28] p-4">
               <div className="text-xs text-gray-400">{item.label}</div>
               <div className="mt-1 text-xl font-bold text-white font-mono tabular-nums">
-                {item.val.toLocaleString(undefined, { maximumFractionDigits: 4 })} {item.sym}
+                {item.val.toLocaleString('en-US', { maximumFractionDigits: 4 })} {item.sym}
               </div>
               <div className="mt-1 text-xs text-amber-400/90 tabular-nums">
-                ≈ ${(item.val * ASSET_RATES_USD[item.sym]).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                ≈ ${(item.val * ASSET_RATES_USD[item.sym]).toLocaleString('en-US', { maximumFractionDigits: 2 })}
               </div>
             </div>
           ))}
@@ -217,7 +217,7 @@ export function WalletOverviewTab() {
                   <td className="py-3 pr-4 font-medium text-amber-300">{tx.type}</td>
                   <td className="py-3 pr-4 text-gray-200">{tx.counterparty}</td>
                   <td className="py-3 pr-4 text-right font-mono tabular-nums text-white">
-                    {tx.amount.toLocaleString()} {tx.asset}
+                    {tx.amount.toLocaleString('en-US')} {tx.asset}
                   </td>
                   <td className="py-3 pr-4 font-mono text-xs">
                     <Link

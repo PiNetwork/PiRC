@@ -1,6 +1,8 @@
-# KOSASIH PiRC - Pi Requests for Comment
+# KOSASIH PiRC - GENESIS COMPLETE 1-25
 
-KOSASIH PiRC 1-20 - Complete Protocol Suite for Pi Network: Super Intelligence, Hyper-Intelligence, Autonomous Banking, Quantum, RWA, Cross-Chain, DAO, CBDC, Metaverse, Stablecoin. Forked from [PiNetwork/PiRC](https://github.com/PiNetwork/PiRC). Not affiliated with Pi Core Team, submitted for review.
+KOSASIH PiRC GENESIS COMPLETE 1-25. The Complete Protocol Suite for Pi Network by KOSASIH. Super Intelligence, Hyper-Intelligence, Autonomous Banking, Quantum, RWA, Cross-Chain, DAO, CBDC, Metaverse, Stablecoin, AI Constitution, Space Economy, UBI. Forked from [PiNetwork/PiRC](https://github.com/PiNetwork/PiRC). Not affiliated with Pi Core Team, submitted for review. Status: GENESIS COMPLETE.
+
+See [GENESIS.md](GENESIS.md) for the complete 1–25 executive summary.
 
 ## Proposals
 
@@ -26,6 +28,11 @@ KOSASIH PiRC 1-20 - Complete Protocol Suite for Pi Network: Super Intelligence, 
 | [18](PiRC-18.md) | Pi AI Governance & Safety Standard | Draft |
 | [19](PiRC-19.md) | Pi Global Stablecoin Standard | Draft |
 | [20](PiRC-20.md) | Pi Open Data & Interoperability Standard | Draft |
+| [21](PiRC-21.md) | Pi AI Constitution Standard | Draft |
+| [22](PiRC-22.md) | Pi Quantum Internet & Communication Standard | Draft |
+| [23](PiRC-23.md) | Pi Space Economy & Satellite Standard | Draft |
+| [24](PiRC-24.md) | Pi Universal Basic Income Standard | Draft |
+| [25](PiRC-25.md) | Pi Genesis Governance & Final Integration | Draft |
 
 ## Reference Implementations (Rust Soroban)
 
@@ -39,6 +46,9 @@ KOSASIH PiRC 1-20 - Complete Protocol Suite for Pi Network: Super Intelligence, 
 - [`contracts/super-app/lib.rs`](contracts/super-app/lib.rs) — PiRC-16 Pi Super App Protocol Standard
 - [`contracts/metaverse/lib.rs`](contracts/metaverse/lib.rs) — PiRC-17 Pi Metaverse Identity & Asset Standard
 - [`contracts/stablecoin/lib.rs`](contracts/stablecoin/lib.rs) — PiRC-19 Pi Global Stablecoin Standard
+- [`contracts/constitution/lib.rs`](contracts/constitution/lib.rs) — PiRC-21 Pi AI Constitution Standard
+- [`contracts/quantum-comms/lib.rs`](contracts/quantum-comms/lib.rs) — PiRC-22 Pi Quantum Internet & Communication Standard
+- [`contracts/ubi/lib.rs`](contracts/ubi/lib.rs) — PiRC-24 Pi Universal Basic Income Standard
 
 ## Copyright
 

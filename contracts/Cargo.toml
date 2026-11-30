@@ -11,6 +11,9 @@ members = [
     "stablecoin",
     "metaverse",
     "super-app",
+    "ubi",
+    "constitution",
+    "quantum-comms",
 ]
 
 [workspace.dependencies]

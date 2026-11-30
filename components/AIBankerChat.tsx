@@ -65,7 +65,7 @@ export function AIBankerChat() {
             <button
               onClick={() =>
                 pushAi(
-                  `Balances: ${balances.PI.toLocaleString()} PI · ${balances.USDT.toLocaleString()} USDT · ${balances.BTC} BTC · ${balances.ETH} ETH · ${balances.GOLD} GOLD`
+                  `Balances: ${balances.PI.toLocaleString('en-US')} PI · ${balances.USDT.toLocaleString('en-US')} USDT · ${balances.BTC} BTC · ${balances.ETH} ETH · ${balances.GOLD} GOLD`
                 )
               }
               className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"

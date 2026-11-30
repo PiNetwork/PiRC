@@ -172,7 +172,7 @@ export default function AutonomousBankingPage() {
                   {a.account} · <span className="text-amber-300 font-mono">{a.confidence}% fraud confidence</span>
                 </div>
                 <div className="text-xs text-gray-400 mt-0.5">
-                  {a.reason} · {a.amountPi.toLocaleString()} Pi · Status: <span className="text-white font-mono">{a.status}</span>
+                  {a.reason} · {a.amountPi.toLocaleString('en-US')} Pi · Status: <span className="text-white font-mono">{a.status}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">

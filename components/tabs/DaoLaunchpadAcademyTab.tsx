@@ -50,7 +50,7 @@ export function DaoLaunchpadAcademyTab() {
                   </div>
                   <p className="mt-2 text-xs text-gray-400 leading-relaxed">{p.description}</p>
                   <div className="mt-3 text-xs text-gray-300 font-mono tabular-nums">
-                    Yes: {p.yesVotes.toLocaleString()} · No: {p.noVotes.toLocaleString()} ({pct}% quorum)
+                    Yes: {p.yesVotes.toLocaleString('en-US')} · No: {p.noVotes.toLocaleString('en-US')} ({pct}% quorum)
                   </div>
                   <div className="mt-1.5 h-1.5 w-full rounded-full bg-gray-800 overflow-hidden">
                     <div className="h-full bg-amber-400" style={{ width: `${pct}%` }} />
@@ -140,13 +140,13 @@ export function DaoLaunchpadAcademyTab() {
                   <span className="font-mono text-sm font-bold text-emerald-400">APY {proj.apy}%</span>
                 </div>
                 <div className="text-xs text-gray-400">
-                  {proj.country} · Goal {proj.goalPi.toLocaleString()} Pi · Raised {proj.raisedPi.toLocaleString()} Pi
+                  {proj.country} · Goal {proj.goalPi.toLocaleString('en-US')} Pi · Raised {proj.raisedPi.toLocaleString('en-US')} Pi
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-gray-800 overflow-hidden">
                   <div className="h-full bg-amber-400" style={{ width: `${pct}%` }} />
                 </div>
                 <div className="text-xs text-amber-300 font-mono">
-                  My Investment: {proj.myContributionPi.toLocaleString()} Pi
+                  My Investment: {proj.myContributionPi.toLocaleString('en-US')} Pi
                 </div>
                 <button
                   onClick={() => {
