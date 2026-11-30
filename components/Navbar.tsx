@@ -14,7 +14,7 @@ export function Navbar() {
     { href: '/super-intelligence', label: 'Super AI' },
     { href: '/hyper-intelligence', label: 'Hyper AI' },
     { href: '/autonomous-banking', label: 'Banking' },
-    { href: '/pirc-protocols', label: 'PiRC 1-25' },
+    { href: '/pirc-protocols', label: 'PiRC 1-35' },
   ];
 
   return (

@@ -1,20 +1,51 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Search } from 'lucide-react';
 import { PIRC_SPECS } from '@/lib/data';
 
-type PircFilter = 'All' | '1-10' | '11-15' | '16-20' | '21-25' | 'Final' | 'Draft';
+type PircFilter = 'All' | '1-10' | '11-20' | '21-25' | '26-35 ULTIMATE' | 'Final' | 'Draft';
 
-const FILTER_OPTIONS: PircFilter[] = ['All', '1-10', '11-15', '16-20', '21-25', 'Final', 'Draft'];
+const FILTER_OPTIONS: PircFilter[] = [
+  'All',
+  '1-10',
+  '11-20',
+  '21-25',
+  '26-35 ULTIMATE',
+  'Final',
+  'Draft',
+];
 
-const GENESIS_LAYERS = [
-  { name: 'Identity Layer', nums: [8, 15, 22], desc: 'DID · Global KYC/ZKP · Quantum Comms' },
-  { name: 'Money Layer', nums: [1, 19, 4], desc: 'Token · Stablecoins · RWA' },
-  { name: 'Intelligence Layer', nums: [3, 5, 6, 12, 21], desc: 'Agents · Super/Hyper AI · Data · Constitution' },
-  { name: 'Banking Layer', nums: [2, 7, 13, 24], desc: 'Subscriptions · Autonomous Bank · Treasury · UBI' },
-  { name: 'Society Layer', nums: [9, 10, 14, 16, 17], desc: 'CBDC · DAO · Marketplace · Super App · Metaverse' },
-  { name: 'Future Layer', nums: [11, 23, 18, 20], desc: 'Quantum Wallet · Space · AI Safety · Open Data' },
+const CIVILIZATION_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: number; desc: string }[] = [
+  {
+    name: 'Earth Layer',
+    range: 'PiRC 1-10',
+    filter: '1-10',
+    firstNum: 1,
+    desc: 'Token · Subscriptions · Agents · RWA · Banking · DID · DAO',
+  },
+  {
+    name: 'Intelligence Layer',
+    range: 'PiRC 11-20',
+    filter: '11-20',
+    firstNum: 11,
+    desc: 'Quantum Wallet · Data · Treasury · Marketplace · Super App · Stablecoin',
+  },
+  {
+    name: 'Genesis Layer',
+    range: 'PiRC 21-25',
+    filter: '21-25',
+    firstNum: 21,
+    desc: 'AI Constitution · Quantum Internet · Space · UBI · Genesis',
+  },
+  {
+    name: 'Ultimate Layer',
+    range: 'PiRC 26-35',
+    filter: '26-35 ULTIMATE',
+    firstNum: 26,
+    desc: 'AGI OS · Neural · Consciousness · Entanglement · Dream · Immortal · God Protocol',
+  },
 ];
 
 export default function PircProtocolsPage() {
@@ -26,9 +57,9 @@ export default function PircProtocolsPage() {
     const q = query.trim().toLowerCase();
     return PIRC_SPECS.filter((spec) => {
       if (filter === '1-10' && (spec.number < 1 || spec.number > 10)) return false;
-      if (filter === '11-15' && (spec.number < 11 || spec.number > 15)) return false;
-      if (filter === '16-20' && (spec.number < 16 || spec.number > 20)) return false;
+      if (filter === '11-20' && (spec.number < 11 || spec.number > 20)) return false;
       if (filter === '21-25' && (spec.number < 21 || spec.number > 25)) return false;
+      if (filter === '26-35 ULTIMATE' && (spec.number < 26 || spec.number > 35)) return false;
       if (filter === 'Final' && spec.status !== 'Final') return false;
       if (filter === 'Draft' && spec.status !== 'Draft') return false;
       if (!q) return true;
@@ -51,9 +82,9 @@ export default function PircProtocolsPage() {
     const nextList = PIRC_SPECS.filter((spec) => {
       if (nextFilter === 'All') return true;
       if (nextFilter === '1-10') return spec.number >= 1 && spec.number <= 10;
-      if (nextFilter === '11-15') return spec.number >= 11 && spec.number <= 15;
-      if (nextFilter === '16-20') return spec.number >= 16 && spec.number <= 20;
+      if (nextFilter === '11-20') return spec.number >= 11 && spec.number <= 20;
       if (nextFilter === '21-25') return spec.number >= 21 && spec.number <= 25;
+      if (nextFilter === '26-35 ULTIMATE') return spec.number >= 26 && spec.number <= 35;
       if (nextFilter === 'Final') return spec.status === 'Final';
       if (nextFilter === 'Draft') return spec.status === 'Draft';
       return true;
@@ -67,13 +98,13 @@ export default function PircProtocolsPage() {
     <div className="space-y-8">
       <section className="rounded-xl border border-amber-500/25 bg-[#11151E] p-6 space-y-4">
         <div className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-300">
-          GENESIS COMPLETE 1-25 🏆
+          GENESIS ULTIMATE 1-35 🏆 UNMATCHABLE
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white">
-          KOSASIH PiRC Protocol Layer (PiRC 1-25) - GENESIS COMPLETE
+          KOSASIH PiRC Protocol Layer (PiRC 1-35) - GENESIS ULTIMATE UNMATCHABLE
         </h1>
         <p className="text-sm text-gray-400">
-          Author: KOSASIH · Open-source specifications in <code className="text-amber-300">/pirc/</code> with Stellar Soroban Rust WASM reference implementations. Forked from PiNetwork/PiRC. 25 Protocols Complete.
+          Author: KOSASIH · 35 Protocols · From Pi to AGI to Space to Immortality · Forked from PiNetwork/PiRC
         </p>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
@@ -98,30 +129,30 @@ export default function PircProtocolsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search PiRC, Quantum, UBI..."
+              placeholder="Search PiRC, AGI, Quantum, Dream..."
               className="w-full min-h-[40px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
             />
           </div>
         </div>
       </section>
 
-      {/* PiRC-25 6-Layer Architecture Map */}
-      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-        {GENESIS_LAYERS.map((layer) => (
+      {/* PiRC-35 Four-Layer Living Civilization Architecture */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {CIVILIZATION_LAYERS.map((layer) => (
           <button
             key={layer.name}
             onClick={() => {
-              setFilter('All');
+              setFilter(layer.filter);
               setQuery('');
-              setSelected(`PiRC-${layer.nums[0]}`);
+              setSelected(`PiRC-${layer.firstNum}`);
             }}
-            className="text-left rounded-lg border border-white/10 bg-[#11151E] p-3 hover:border-amber-400/40 transition-colors"
+            className="text-left rounded-lg border border-white/10 bg-[#11151E] p-3.5 hover:border-amber-400/40 transition-colors"
           >
-            <div className="text-xs font-bold text-amber-300">{layer.name}</div>
-            <div className="mt-1 text-[11px] font-mono text-gray-400">
-              PiRC {layer.nums.join(', ')}
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-amber-300">{layer.name}</span>
+              <span className="text-[11px] font-mono text-gray-400">{layer.range}</span>
             </div>
-            <div className="mt-1 text-[11px] text-gray-300 line-clamp-2">{layer.desc}</div>
+            <div className="mt-1.5 text-[11px] text-gray-300 line-clamp-2">{layer.desc}</div>
           </button>
         ))}
       </section>
@@ -172,7 +203,15 @@ export default function PircProtocolsPage() {
                 {current.num}: {current.title}
               </h2>
             </div>
-            <span className="text-xs font-mono text-emerald-400 whitespace-nowrap shrink-0">
+            <span
+              className={`text-xs font-mono whitespace-nowrap shrink-0 ${
+                current.status === 'Final'
+                  ? 'text-emerald-400'
+                  : current.status === 'Review'
+                    ? 'text-amber-300'
+                    : 'text-gray-300'
+              }`}
+            >
               Status: {current.status}
             </span>
           </div>
@@ -191,13 +230,24 @@ export default function PircProtocolsPage() {
             </ul>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 font-mono text-xs text-gray-300 space-y-1">
+          <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 font-mono text-xs text-gray-300 space-y-1.5">
             <div>PiRC Number: {current.number}</div>
             <div>Author: KOSASIH</div>
             <div>Status: {current.status}</div>
             <div>Specification Doc: /{current.num}.md</div>
             <div>Reference Implementation: {current.referencePath}</div>
             <div>Runtime: Stellar Soroban Rust WASM + Pi Network Mainnet</div>
+            <div className="pt-1">
+              <Link
+                href={`https://github.com/KOSASIH/PiRC/blob/main/${current.num}.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 underline underline-offset-4"
+              >
+                View {current.num}.md on GitHub KOSASIH/PiRC
+                <ExternalLink className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
