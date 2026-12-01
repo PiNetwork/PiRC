@@ -62,11 +62,11 @@ export default function AutonomousBankingPage() {
             <button
               onClick={() => {
                 setMainnetArmed((v) => !v);
-                setStatusMsg('Mainnet Trigger evaluated: All conditions met — settlement pipeline operational.');
+                setStatusMsg('Testnet (Mainnet Ready) Trigger evaluated: All conditions met — settlement pipeline operational.');
               }}
               className="min-h-[48px] rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 whitespace-nowrap"
             >
-              Mainnet Trigger: {mainnetArmed ? 'ARMED' : 'STANDBY'}
+              Testnet (Mainnet Ready) Trigger: {mainnetArmed ? 'ARMED' : 'STANDBY'}
             </button>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function AutonomousBankingPage() {
 
           <div className="rounded-lg border border-white/10 bg-[#171C28] p-4 text-xs text-gray-300 flex justify-between items-center">
             <span>Pi-Nexus Core Interbank Bridge</span>
-            <span className="font-mono text-emerald-400">Stellar · SWIFT ISO-20022 · Pi Mainnet</span>
+            <span className="font-mono text-emerald-400">Stellar · SWIFT ISO-20022 · Pi Network Testnet (Mainnet Ready)</span>
           </div>
         </section>
       </div>

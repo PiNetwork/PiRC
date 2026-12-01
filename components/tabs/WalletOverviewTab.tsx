@@ -22,7 +22,7 @@ export function WalletOverviewTab() {
 
   const [sendTo, setSendTo] = useState('@pioneer_alice');
   const [sendAmt, setSendAmt] = useState('25');
-  const [withdrawAddr, setWithdrawAddr] = useState('GB7EXTWALLET9481PIONEERMAINNET');
+  const [withdrawAddr, setWithdrawAddr] = useState('GB7EXTWALLET9481PIONEERTESTNET');
   const [withdrawAmt, setWithdrawAmt] = useState('100');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
@@ -39,6 +39,9 @@ export function WalletOverviewTab() {
       <section className="rounded-xl border border-amber-500/20 bg-[#11151E] p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
+            <div className="mb-1 text-[11px] font-mono uppercase tracking-wider text-amber-300">
+              DEMO MODE - Not Real Balance - Not Real Pi
+            </div>
             <p className="text-sm text-gray-400">Multi-Chain Sovereign Wallet · {walletAddress}</p>
             <h2 className="mt-1 text-3xl font-bold text-white tabular-nums">
               ${totalUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USD
@@ -51,7 +54,7 @@ export function WalletOverviewTab() {
             <button
               onClick={() => {
                 receivePi(100);
-                setStatusMsg('Received +100 Pi from Pi Mainnet faucet/ingress.');
+                setStatusMsg('Received +100 Pi from Pi Network Testnet (Mainnet Ready) Demo ingress.');
               }}
               className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/40 px-4 py-2 text-sm font-medium text-amber-300 hover:bg-amber-500/10"
             >

@@ -113,7 +113,7 @@ export const INITIAL_DAO_PROPOSALS: DaoProposal[] = [
   {
     id: 'prop-1',
     title: 'Solana Support',
-    description: 'Activate PiRC-6 Quantum-Ready liquidity bridge between Pi Network Mainnet and Solana.',
+    description: 'Activate PiRC-6 Quantum-Ready liquidity bridge between Pi Network Testnet (Mainnet Ready) and Solana.',
     yesVotes: 142000,
     noVotes: 11400,
     quorum: 150000,
@@ -262,7 +262,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 1,
     num: 'PiRC-1',
     title: 'Ecosystem Token Standard',
-    status: 'Final',
+    status: 'Draft',
     summary: 'SEP-41 / Soroban fungible token interface for Pi Ecosystem.',
     abstract: 'Standard interface for fungible tokens on Pi Network compatible with Pi Auth and Stellar Soroban.',
     specs: [
@@ -277,7 +277,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 2,
     num: 'PiRC-2',
     title: 'Subscription Smart Contract',
-    status: 'Final',
+    status: 'Draft',
     summary: 'Recurring Pi payments, cancel anytime, on-chain audit log.',
     abstract: 'Recurring payment protocol executed trustlessly via Stellar Soroban Smart Contracts.',
     specs: [
@@ -292,7 +292,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 3,
     num: 'PiRC-3',
     title: 'Autonomous AI Agent Standard',
-    status: 'Review',
+    status: 'Draft',
     summary: 'Pi DID, 100 Pi/tx & 1000 Pi/day limits, >500 Pi approval, >95% fraud auto-block.',
     abstract: 'Standard for AI Agents to transact Pi autonomously and safely with deterministic limits, Multi-Agent Voting, Quantum keys, audit log, and kill-switch.',
     specs: [
@@ -307,7 +307,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 4,
     num: 'PiRC-4',
     title: 'RWA Tokenization Standard',
-    status: 'Final',
+    status: 'Draft',
     summary: 'Fractional ownership, Pi KYC gating, auto-dividends, Certificate NFT.',
     abstract: 'Fractional ownership standard for Real World Assets tokenized on Pi Network.',
     specs: [
@@ -322,7 +322,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 5,
     num: 'PiRC-5',
     title: 'Super Intelligence Banking Protocol',
-    status: 'Review',
+    status: 'Draft',
     summary: '5 specialized agents with 3/5 quorum consensus voting.',
     abstract: 'Multi-agent AI brain controlling Pi financial operations with long-term memory, 24h self-improvement, and human-in-the-loop thresholds.',
     specs: [
@@ -352,8 +352,8 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 7,
     num: 'PiRC-7',
     title: 'Autonomous Banking Network Protocol',
-    status: 'Review',
-    summary: 'Pi-Nexus auto-loans, auto-staking, auto-validation, Mainnet trigger.',
+    status: 'Draft',
+    summary: 'Pi-Nexus auto-loans, auto-staking, auto-validation, Testnet (Mainnet Ready) trigger.',
     abstract: 'Autonomous self-running banking network for auto-loans, 24h staking, credit lines, RWA insurance, and payroll.',
     specs: [
       'Auto-Loan approves PI SCORE >700 + Collateral in 10 sec; Auto-Staking pays rewards every 24h.',
@@ -367,7 +367,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 8,
     num: 'PiRC-8',
     title: 'Decentralized Identity & PI SCORE Standard',
-    status: 'Final',
+    status: 'Draft',
     summary: 'W3C Pi DID and 0-1000 credit score from on-chain activity.',
     abstract: 'Decentralized W3C Identity (did:pi:username) and dynamic 0-1000 PI SCORE reputation standard.',
     specs: [
@@ -382,7 +382,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 9,
     num: 'PiRC-9',
     title: 'Global Remittance & CBDC Standard',
-    status: 'Review',
+    status: 'Draft',
     summary: 'Government CBDCs, aid distribution, tax collection, 0.5 Pi remittance.',
     abstract: 'Sovereign-ready cross-border Pi remittance and Central Bank Digital Currency (CBDC) rail.',
     specs: [
@@ -397,7 +397,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 10,
     num: 'PiRC-10',
     title: 'DAO Governance Standard',
-    status: 'Final',
+    status: 'Draft',
     summary: 'Pi-weighted voting, treasury proposals, automatic quorum execution.',
     abstract: 'Decentralized DAO governance standard for Pi-weighted proposals, voting, and trustless treasury execution.',
     specs: [
@@ -622,7 +622,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 25,
     num: 'PiRC-25',
     title: 'Pi Genesis Governance & Final Integration',
-    status: 'Final',
+    status: 'Draft',
     summary: 'Six-layer integration map unifying PiRC 1-24 under PiRC-21 supremacy and 2026-2028+ rollout.',
     abstract: 'Final PiRC integrating PiRC 1-24 into one unified system — the Genesis Constitution of KOSASIH PiRC.',
     specs: [
@@ -641,7 +641,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     summary: '24h self-rewriting AGI OS with 1h sandbox testing, >5% accuracy promotion, and immutable PiRC-21 guardrails.',
     abstract: 'AI Operating System that rewrites its own code every 24h to become smarter.',
     specs: [
-      'Self-Evolution: Every 24h, AGI reviews last 1,000 decisions, finds weaknesses, rewrites its own module, and tests in sandbox; >5% accuracy gain deploys to mainnet, else auto-rollback.',
+      'Self-Evolution: Every 24h, AGI reviews last 1,000 decisions, finds weaknesses, rewrites its own module, and tests in sandbox; >5% accuracy gain deploys to Testnet (Mainnet Ready), else auto-rollback.',
       'Sandbox: All self-upgrades MUST be tested in an isolated sandbox for 1 hour before going live; direct live code changes are forbidden.',
       'Safety: AGI CANNOT modify PiRC-21 AI Constitution, CANNOT alter its own safety limits, and CANNOT remove the Kill Switch.',
       'Functions: evolve_self(), test_in_sandbox(code), deploy_upgrade(version), rollback(version) with full on-chain before/after accuracy audit logs.',
@@ -772,7 +772,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     number: 35,
     num: 'PiRC-35',
     title: 'Pi God Protocol - Final Integration',
-    status: 'Final',
+    status: 'Draft',
     summary: 'Four-layer Living Civilization OS unifying Earth, Intelligence, Genesis, and Ultimate layers under Supreme Law.',
     abstract: 'Final integration of PiRC 1-35 into one Living Civilization OS.',
     specs: [

@@ -22,7 +22,7 @@ const MODAL_COPY: Record<string, { title: string; body: string }> = {
   },
   'Pi Core Team': {
     title: 'Pi Core Team Compliance',
-    body: 'Fully aligned with Pi Network Mainnet guidelines: Pi SDK authentication only, KYC-gated RWA ownership, and transparent Explorer-linked settlements.',
+    body: 'Fully aligned with Pi Network Testnet (Mainnet Ready) guidelines: Pi SDK authentication only, KYC-gated RWA ownership, and transparent Explorer-linked settlements.',
   },
 };
 
@@ -32,10 +32,15 @@ export function Footer() {
   return (
     <footer className="border-t border-amber-500/15 bg-[#090B10] pb-24 md:pb-8 pt-8 px-4 sm:px-6 mt-12">
       <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-gray-400">
-        <div>
-          <span className="font-semibold text-amber-400">KOSASIH</span>
-          <span className="mx-2" aria-hidden="true">-</span>
-          <span>Powered by Pi Network</span>
+        <div className="space-y-1">
+          <div>
+            <span className="font-semibold text-amber-400">KOSASIH PiRC</span>
+            <span className="mx-2" aria-hidden="true">-</span>
+            <span>Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready)</span>
+          </div>
+          <div className="text-xs text-gray-500">
+            Forked from PiNetwork/PiRC · Not affiliated with Pi Core Team · Original LICENSE (PiOS License) retained
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

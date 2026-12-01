@@ -76,7 +76,7 @@ export function SecurityFounderTab() {
 
         <div className="rounded-lg border border-white/10 bg-[#171C28] p-4 text-xs text-gray-300 space-y-1.5 font-mono">
           <div className="text-gray-400 mb-2">Recent Login History (Pi Auth Verified)</div>
-          <div>2026-11-30 07:52 UTC · Pi Browser Mainnet Session · Verified</div>
+          <div>2026-11-30 07:52 UTC · Pi Browser Testnet (Mainnet Ready) Session · Verified</div>
           <div>2026-11-29 19:14 UTC · KOSASIH PWA Standalone · Verified</div>
         </div>
       </section>

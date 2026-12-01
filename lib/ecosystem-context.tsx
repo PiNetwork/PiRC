@@ -262,7 +262,7 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
     (amount: number) => {
       if (amount <= 0) return;
       setBalances((b) => ({ ...b, PI: Number((b.PI + amount).toFixed(4)) }));
-      appendTx({ type: 'RECEIVE', asset: 'PI', amount, fee: 0, counterparty: 'Pi Mainnet Ingress', status: 'CONFIRMED' });
+      appendTx({ type: 'RECEIVE', asset: 'PI', amount, fee: 0, counterparty: 'Pi Testnet (Mainnet Ready) Ingress', status: 'CONFIRMED' });
     },
     [appendTx]
   );

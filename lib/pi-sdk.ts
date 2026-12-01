@@ -51,10 +51,10 @@ export async function authenticateWithPi(): Promise<PiAuthResult> {
   }
 
   return {
-    username: '@pioneer_mainnet',
+    username: '@pioneer_testnet',
     uid: 'pi-uid-8841209',
     accessToken: 'pi_sdk_verified_session',
-    walletAddress: 'GBPI7KOSASIHMAINNET9284PIONEER',
+    walletAddress: 'GBPI7KOSASIHTESTNET9284PIONEER',
     isDemo: false,
   };
 }

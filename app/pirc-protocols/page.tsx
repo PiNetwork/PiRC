@@ -6,6 +6,7 @@ import { ExternalLink, Search } from 'lucide-react';
 import { PIRC_SPECS, ASSET_RATES_USD } from '@/lib/data';
 import { useEcosystem } from '@/lib/ecosystem-context';
 import { PiRC1TestnetPanel } from '@/components/PiRC1TestnetPanel';
+import { PiRCLayer1TestnetPanel } from '@/components/PiRCLayer1TestnetPanel';
 
 type PircFilter =
   | 'All'
@@ -26,36 +27,51 @@ const FILTER_OPTIONS: PircFilter[] = [
   'Draft',
 ];
 
-const ETERNAL_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: number; desc: string }[] = [
+const FIVE_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: number; desc: string }[] = [
   {
-    name: 'Earth Layer',
+    name: 'Layer 1 · Earth',
     range: 'PiRC 1-10',
     filter: '1-10',
     firstNum: 1,
-    desc: 'Token · Subscriptions · Agents · RWA · Banking · DID · DAO',
+    desc: 'Token · Subscriptions · Agents · RWA · Identity · Storage · ZK · DeFi · DAO',
   },
   {
-    name: 'Intelligence & Genesis',
-    range: 'PiRC 11-25',
+    name: 'Layer 2 · Intelligence',
+    range: 'PiRC 11-20',
     filter: '11-25',
     firstNum: 11,
-    desc: 'Quantum · Treasury · Super App · Stablecoin · Constitution · Space · UBI',
+    desc: 'Quantum Wallet · AI Marketplace · Treasury · Compute · Super App · Metaverse · Stablecoin · DeSci',
   },
   {
-    name: 'Ultimate Layer',
+    name: 'Layer 3 · Genesis',
+    range: 'PiRC 21-25',
+    filter: '11-25',
+    firstNum: 21,
+    desc: 'AI Constitution · Quantum Internet · Energy · UBI · Education & Genesis Governance',
+  },
+  {
+    name: 'Layer 4 · Ultimate',
     range: 'PiRC 26-35',
     filter: '26-35 ULTIMATE',
     firstNum: 26,
-    desc: 'AGI OS · Neural · Consciousness · Entanglement · Dream · Immortal',
+    desc: 'AGI OS · Neural Blockchain · Consciousness · Entanglement · Vault · Dream · Defense · Immortal',
   },
   {
-    name: 'Eternal Layer',
+    name: 'Layer 5 · Eternal',
     range: 'PiRC 36-50',
     filter: '36-50 ETERNAL',
     firstNum: 36,
-    desc: 'Health · Edu · Energy · Food · DNA · Time · Multiverse · Peace · Omega',
+    desc: 'Health · Edu · Energy · Food · DNA · Time · Multiverse · Translator · Peace · Omega (Final)',
   },
 ];
+
+function getLayerLabel(num: number): string {
+  if (num <= 10) return 'Layer 1 · Earth (1-10)';
+  if (num <= 20) return 'Layer 2 · Intelligence (11-20)';
+  if (num <= 25) return 'Layer 3 · Genesis (21-25)';
+  if (num <= 35) return 'Layer 4 · Ultimate (26-35)';
+  return 'Layer 5 · Eternal (36-50)';
+}
 
 export default function PircProtocolsPage() {
   const [filter, setFilter] = useState<PircFilter>('All');
@@ -71,6 +87,7 @@ export default function PircProtocolsPage() {
     authMode,
     balances,
     walletAddress,
+    piScore,
   } = useEcosystem();
 
   const demoTotalUsd =
@@ -131,7 +148,7 @@ export default function PircProtocolsPage() {
           KOSASIH PiRC Protocol Layer (PiRC 1-50) - GENESIS ETERNAL UNTOUCHABLE
         </h1>
         <p className="text-sm text-gray-400">
-          Author: KOSASIH · 50 Protocols · From Pi to Eternity · Forked from PiNetwork/PiRC
+          Author: KOSASIH · 50 Protocols · From Pi to Eternity · Forked from PiNetwork/PiRC · Runtime: Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready)
         </p>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
@@ -156,16 +173,16 @@ export default function PircProtocolsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search PiRC 1-50, Health, DNA, Omega..."
+              placeholder="Search PiRC 1-50 or title..."
               className="w-full min-h-[40px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
             />
           </div>
         </div>
       </section>
 
-      {/* PiRC-50 Eternal Civilization Layer Map */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {ETERNAL_LAYERS.map((layer) => (
+      {/* Five Layers Civilization Map */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {FIVE_LAYERS.map((layer) => (
           <button
             key={layer.name}
             onClick={() => {
@@ -185,58 +202,65 @@ export default function PircProtocolsPage() {
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {filteredSpecs.length === 0 ? (
             <div className="rounded-lg border border-white/10 bg-[#11151E] p-4 text-xs text-gray-400">
               No PiRC specifications match &ldquo;{query}&rdquo;.
             </div>
           ) : (
-            filteredSpecs.map((spec) => (
-              <button
-                key={spec.num}
-                onClick={() => setSelected(spec.num)}
-                className={`min-h-[48px] w-full text-left rounded-lg border px-4 py-3 transition-colors ${
-                  current.num === spec.num
-                    ? 'border-amber-400 bg-amber-500/15 text-amber-200'
-                    : 'border-white/10 bg-[#11151E] text-gray-300 hover:border-white/25'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-sm font-semibold">
-                  <span>{spec.num} · {spec.title}</span>
-                  <span
-                    className={`text-xs font-mono whitespace-nowrap shrink-0 ${
-                      spec.status === 'Final'
-                        ? 'text-emerald-400'
-                        : spec.status === 'Review'
-                          ? 'text-amber-300'
-                          : 'text-gray-400'
-                    }`}
-                  >
-                    {spec.status}
-                  </span>
-                </div>
-              </button>
-            ))
+            filteredSpecs.map((spec) => {
+              const isFinal = spec.status === 'Final';
+              return (
+                <button
+                  key={spec.num}
+                  onClick={() => setSelected(spec.num)}
+                  className={`min-h-[48px] w-full text-left rounded-lg border px-4 py-3 transition-colors space-y-1.5 ${
+                    current.num === spec.num
+                      ? 'border-amber-400 bg-amber-500/15 text-amber-200'
+                      : isFinal
+                        ? 'border-amber-400/50 bg-[#17130A] text-amber-100 hover:border-amber-400'
+                        : 'border-white/10 bg-[#11151E] text-gray-300 hover:border-white/25'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-sm font-semibold">
+                    <span>{spec.num} · {spec.title}</span>
+                    <span
+                      className={`text-xs font-mono whitespace-nowrap shrink-0 px-2 py-0.5 rounded ${
+                        isFinal
+                          ? 'border border-amber-400/60 bg-amber-500/20 text-amber-300 font-bold'
+                          : 'border border-white/10 bg-white/5 text-gray-400'
+                      }`}
+                    >
+                      {spec.status}
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-mono text-amber-300/80">
+                    {getLayerLabel(spec.number)}
+                  </div>
+                  <p className="text-xs text-gray-400 line-clamp-2 leading-snug">
+                    {spec.abstract}
+                  </p>
+                </button>
+              );
+            })
           )}
         </div>
 
-        <div className="lg:col-span-2 rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-5 lg:sticky lg:top-20">
+        <div className="lg:col-span-2 rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-5 lg:sticky lg:top-28">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div>
               <div className="text-xs font-mono text-gray-400">
-                {current.num} · Author: KOSASIH
+                {current.num} · Author: KOSASIH · {getLayerLabel(current.number)}
               </div>
               <h2 className="mt-1 text-xl font-bold text-amber-300">
                 {current.num}: {current.title}
               </h2>
             </div>
             <span
-              className={`text-xs font-mono whitespace-nowrap shrink-0 ${
+              className={`text-xs font-mono whitespace-nowrap shrink-0 px-2.5 py-1 rounded ${
                 current.status === 'Final'
-                  ? 'text-emerald-400'
-                  : current.status === 'Review'
-                    ? 'text-amber-300'
-                    : 'text-gray-300'
+                  ? 'border border-amber-400/60 bg-amber-500/20 text-amber-300 font-bold'
+                  : 'border border-white/15 bg-white/5 text-gray-300'
               }`}
             >
               Status: {current.status}
@@ -255,15 +279,19 @@ export default function PircProtocolsPage() {
                 <li key={idx}>{line}</li>
               ))}
             </ul>
+            <div className="rounded-lg border border-white/10 bg-[#090B10] p-3 text-xs text-gray-400">
+              <span className="font-semibold text-amber-300">Five Layers Architecture:</span> Earth (1-10) · Intelligence (11-20) · Genesis (21-25) · Ultimate (26-35) · Eternal (36-50)
+            </div>
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 font-mono text-xs text-gray-300 space-y-1.5">
             <div>PiRC Number: {current.number}</div>
             <div>Author: KOSASIH</div>
             <div>Status: {current.status}</div>
+            <div>Layer: {getLayerLabel(current.number)}</div>
             <div>Specification Doc: /{current.num}.md</div>
             <div>Reference Implementation: {current.referencePath}</div>
-            <div>Runtime: Stellar Soroban Rust WASM + Pi Network Mainnet</div>
+            <div>Runtime: Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready)</div>
             <div className="pt-1">
               <Link
                 href={`https://github.com/KOSASIH/PiRC/blob/main/${current.num}.md`}
@@ -332,17 +360,100 @@ export default function PircProtocolsPage() {
               </div>
 
               {modeTab === 'demo' ? (
-                <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-1.5">
-                  <div className="text-xs text-gray-400">Demo Wallet · {walletAddress}</div>
+                <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+                    DEMO MODE - Not Real Balance - Not Real Pi
+                  </div>
+                  <div className="text-xs text-gray-400">
+                    User: @demo_user · Wallet: {walletAddress} · Pi Score: {piScore}/1000
+                  </div>
                   <div className="text-xl font-bold text-white tabular-nums">
                     ${demoTotalUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USD
                   </div>
                   <div className="text-xs font-mono text-amber-300 tabular-nums">
-                    {balances.PI.toLocaleString('en-US')} PI · Demo Mode Preserved
+                    {balances.PI.toLocaleString('en-US')} PI · Balance Demo
                   </div>
                 </div>
               ) : (
                 <PiRC1TestnetPanel />
+              )}
+            </div>
+          )}
+
+          {current.number >= 2 && current.number <= 10 && (
+            <div className="space-y-4 border-t border-white/10 pt-5">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono text-amber-300">
+                  TESTNET ONLY - No Real Pi, No Real Value
+                </div>
+                <div className="flex flex-col items-start gap-2">
+                  <button
+                    onClick={connectTestnetWallet}
+                    disabled={testnetLoading}
+                    className="min-h-[44px] rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 disabled:opacity-60 transition-colors"
+                  >
+                    {testnetLoading
+                      ? 'Connecting Pi Testnet...'
+                      : testnetConnected
+                        ? 'Pi Testnet Connected'
+                        : 'Connect Pi Testnet Wallet'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      enterDemo();
+                      setModeTab('demo');
+                    }}
+                    className="min-h-[44px] rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
+                  >
+                    {authMode === 'demo' ? 'Active Demo: @demo_user' : 'Try Demo as @demo_user'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+                <button
+                  onClick={() => setModeTab('demo')}
+                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    modeTab === 'demo'
+                      ? 'bg-amber-500 text-black'
+                      : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
+                  }`}
+                >
+                  Demo
+                </button>
+                <span className="text-gray-600" aria-hidden="true">|</span>
+                <button
+                  onClick={() => setModeTab('testnet')}
+                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    modeTab === 'testnet'
+                      ? 'bg-amber-500 text-black'
+                      : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
+                  }`}
+                >
+                  Testnet
+                </button>
+              </div>
+
+              {modeTab === 'demo' ? (
+                <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+                    DEMO MODE - Not Real Balance - Not Real Pi
+                  </div>
+                  <div className="text-xs text-gray-400">
+                    User: @demo_user · Wallet: {walletAddress} · Pi Score: {piScore}/1000
+                  </div>
+                  <div className="text-xl font-bold text-white tabular-nums">
+                    ${demoTotalUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USD
+                  </div>
+                  <div className="text-xs font-mono text-amber-300 tabular-nums">
+                    {balances.PI.toLocaleString('en-US')} PI · Balance Demo
+                  </div>
+                </div>
+              ) : (
+                <PiRCLayer1TestnetPanel
+                  pircNumber={current.number}
+                  pircTitle={current.title}
+                />
               )}
             </div>
           )}

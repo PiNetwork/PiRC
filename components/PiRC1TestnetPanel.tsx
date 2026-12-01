@@ -35,7 +35,7 @@ export function PiRC1TestnetPanel() {
             PiRC-1 Ecosystem Token Standard — Stellar Soroban Testnet
           </h2>
           <p className="mt-1 text-xs text-gray-400">
-            Live Stellar Soroban Testnet (soroban-testnet.stellar.org · horizon-testnet.stellar.org). Separate from Demo and Mainnet.
+            Runtime: Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready). Connected to soroban-testnet.stellar.org · Separate from Demo Mode.
           </p>
         </div>
 
