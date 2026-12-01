@@ -57,7 +57,9 @@ See [GENESIS.md](GENESIS.md) for the complete 1–50 executive summary.
 | [47](PiRC-47.md) | Pi Soul Archive | Draft |
 | [48](PiRC-48.md) | Pi Interstellar Law | Draft |
 | [49](PiRC-49.md) | Pi Self-Healing Civilization | Draft |
-| [50](PiRC-50.md) | Pi ETERNAL - Final Omega | Draft |
+| [50](PiRC-50.md) | Pi ETERNAL - Final Omega | Final |
+
+Note: 20 of 50 reference implementations are live in contracts/. Remaining 30 are in GENESIS.md specification stage.
 
 ## Reference Implementations (Rust Soroban)
 
