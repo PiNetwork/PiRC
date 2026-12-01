@@ -23,6 +23,7 @@ export function Navbar() {
     { href: '/hyper-intelligence', label: 'Hyper AI' },
     { href: '/autonomous-banking', label: 'Banking' },
     { href: '/pirc-protocols', label: 'PiRC 1-50' },
+    { href: '/audit-mainnet', label: 'Audit & Mainnet' },
   ];
 
   return (
@@ -54,7 +55,7 @@ export function Navbar() {
           KOSASIH PiRC
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (

@@ -1,9 +1,9 @@
 {
   "pages": {
-    "/pirc-protocols/page": [
+    "/audit-mainnet/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/pirc-protocols/page.js"
+      "static/chunks/app/audit-mainnet/page.js"
     ],
     "/layout": [
       "static/chunks/webpack.js",
@@ -11,25 +11,10 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/page": [
+    "/pirc-protocols/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
-    ],
-    "/super-intelligence/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/super-intelligence/page.js"
-    ],
-    "/hyper-intelligence/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/hyper-intelligence/page.js"
-    ],
-    "/autonomous-banking/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/autonomous-banking/page.js"
+      "static/chunks/app/pirc-protocols/page.js"
     ]
   }
 }

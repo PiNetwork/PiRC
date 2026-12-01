@@ -44,6 +44,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/audit-mainnet"
+            className="min-h-[48px] inline-flex items-center text-amber-300 hover:text-amber-200 underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Audit &amp; Mainnet Readiness
+          </Link>
           {Object.keys(MODAL_COPY).map((label) => (
             <button
               key={label}
