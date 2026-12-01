@@ -35,7 +35,7 @@ export default function HomePage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-4">
             <p className="text-xs font-medium text-amber-400">
-              Pi Network Mainnet Ready · Stellar Soroban Rust WASM · PiRC 1–25
+              Pi Network Mainnet Ready · Stellar Soroban Rust WASM · PiRC 1–50
             </p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
               The Super Intelligence Financial System for Pi Network. Built by KOSASIH for 100M+ Pioneers.
