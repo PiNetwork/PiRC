@@ -1,5 +1,9 @@
 {
+  "/api/testnet/pirc1/route": "app/api/testnet/pirc1/route.js",
+  "/pirc-protocols/page": "app/pirc-protocols/page.js",
+  "/api/testnet/pirc-eternal/route": "app/api/testnet/pirc-eternal/route.js",
   "/page": "app/page.js",
-  "/api/testnet/pirc-layer2/route": "app/api/testnet/pirc-layer2/route.js",
-  "/pirc-protocols/page": "app/pirc-protocols/page.js"
+  "/hyper-intelligence/page": "app/hyper-intelligence/page.js",
+  "/autonomous-banking/page": "app/autonomous-banking/page.js",
+  "/super-intelligence/page": "app/super-intelligence/page.js"
 }

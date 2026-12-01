@@ -2,12 +2,13 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Search } from 'lucide-react';
+import { ExternalLink, Lock, Search } from 'lucide-react';
 import { PIRC_SPECS, ASSET_RATES_USD } from '@/lib/data';
 import { useEcosystem } from '@/lib/ecosystem-context';
 import { PiRC1TestnetPanel } from '@/components/PiRC1TestnetPanel';
 import { PiRCLayer1TestnetPanel } from '@/components/PiRCLayer1TestnetPanel';
 import { PiRCLayer2TestnetPanel } from '@/components/PiRCLayer2TestnetPanel';
+import { PiRCEternalTestnetPanel } from '@/components/PiRCEternalTestnetPanel';
 
 type PircFilter =
   | 'All'
@@ -535,6 +536,159 @@ export default function PircProtocolsPage() {
                 />
               )}
             </div>
+          )}
+
+          {current.number >= 21 && current.number <= 49 && (
+            <div className="space-y-4 border-t border-white/10 pt-5">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono text-amber-300">
+                  TESTNET ONLY - No Real Pi, No Real Value
+                </div>
+                <div className="flex flex-col items-start gap-2">
+                  <button
+                    onClick={connectTestnetWallet}
+                    disabled={testnetLoading}
+                    className="min-h-[44px] rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 disabled:opacity-60 transition-colors"
+                  >
+                    {testnetLoading
+                      ? 'Connecting Pi Testnet...'
+                      : testnetConnected
+                        ? 'Pi Testnet Connected'
+                        : 'Connect Pi Testnet Wallet'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      enterDemo();
+                      setModeTab('demo');
+                    }}
+                    className="min-h-[44px] rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
+                  >
+                    {authMode === 'demo' ? 'Active Demo: @demo_user' : 'Try Demo as @demo_user'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+                <button
+                  onClick={() => setModeTab('demo')}
+                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    modeTab === 'demo'
+                      ? 'bg-amber-500 text-black'
+                      : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
+                  }`}
+                >
+                  Demo
+                </button>
+                <span className="text-gray-600" aria-hidden="true">|</span>
+                <button
+                  onClick={() => setModeTab('testnet')}
+                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    modeTab === 'testnet'
+                      ? 'bg-amber-500 text-black'
+                      : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
+                  }`}
+                >
+                  Testnet
+                </button>
+              </div>
+
+              {modeTab === 'demo' ? (
+                <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+                    DEMO MODE - Not Real Balance - Not Real Pi
+                  </div>
+                  <div className="text-xs text-gray-400">
+                    User: @demo_user · Wallet: {walletAddress} · Pi Score: {piScore}/1000
+                  </div>
+                  <div className="text-xl font-bold text-white tabular-nums">
+                    ${demoTotalUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USD
+                  </div>
+                  <div className="text-xs font-mono text-amber-300 tabular-nums">
+                    {balances.PI.toLocaleString('en-US')} PI · Balance Demo
+                  </div>
+                </div>
+              ) : (
+                <PiRCEternalTestnetPanel
+                  pircNumber={current.number}
+                  pircTitle={current.title}
+                />
+              )}
+            </div>
+          )}
+
+          {current.number === 50 && (
+            <section className="rounded-xl border border-amber-400/50 bg-gradient-to-br from-[#1B1508] via-[#11151E] to-[#090B10] p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/25 pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/60 bg-amber-500/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
+                    <Lock className="w-3.5 h-3.5" />
+                    GENESIS LOCKED - Final Omega - No Further Mint
+                  </div>
+                  <h3 className="text-lg font-bold text-amber-300">
+                    PiRC-50 Verified Civilization Genesis Proof (Stellar Soroban Testnet)
+                  </h3>
+                  <p className="text-xs text-gray-400">
+                    Runtime: Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready) · Immutable Omega Seal
+                  </p>
+                </div>
+                <span className="rounded-md border border-amber-400/60 bg-amber-500/20 px-3 py-1 text-xs font-mono font-bold text-amber-300">
+                  Status: Final
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  3 Verified Genesis Anchor Hashes
+                </div>
+
+                {[
+                  {
+                    label: 'PiRC-1 Ecosystem Token Standard (Send Proof)',
+                    hash: 'c4859952650fa7b5b4551ab3240108fa158297b23dc333fe96fef3f8408fdd3e',
+                  },
+                  {
+                    label: 'PiRC-2 Subscription Smart Contract (Subscribe Proof)',
+                    hash: '6df4a2906479c77a7cfd6d22e5f02b8ceb82abfcc7986db28167b5f627b3be46',
+                  },
+                  {
+                    label: 'PiRC-11 Quantum Pi Wallet Standard (Quantum Proof)',
+                    hash: 'a3738ac8c809d0ece6e51078c4acbcbe244db335bfda6c60cf88b8c03c0e075b',
+                  },
+                ].map((anchor) => (
+                  <div
+                    key={anchor.hash}
+                    className="rounded-lg border border-amber-400/25 bg-[#090B10] p-3.5 space-y-1.5 font-mono text-xs"
+                  >
+                    <div className="text-amber-300 font-semibold">{anchor.label}</div>
+                    <div className="break-all text-gray-200">{anchor.hash}</div>
+                    <Link
+                      href={`https://stellar.expert/explorer/testnet/tx/${anchor.hash}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 underline underline-offset-4"
+                    >
+                      View on Stellar Testnet Explorer
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 border-t border-amber-400/20 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-amber-200/80">
+                  GENESIS LOCKED - Final Omega - No Further Mint
+                </span>
+                <Link
+                  href="https://github.com/KOSASIH/PiRC/blob/main/PiRC-50.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-amber-400/60 bg-amber-500/20 px-4 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors"
+                >
+                  View PiRC-50.md on GitHub KOSASIH/PiRC
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </section>
           )}
         </div>
       </div>
