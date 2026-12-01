@@ -109,6 +109,24 @@ interface EcosystemContextValue {
   marketplaceAgents: MarketplaceAgent[];
   buyMarketplaceAgent: (id: string) => { ok: boolean; message: string };
   rateMarketplaceAgent: (id: string, stars: number) => void;
+  // PiRC-1 Stellar Soroban Testnet Mode
+  modeTab: 'demo' | 'testnet';
+  setModeTab: (mode: 'demo' | 'testnet') => void;
+  testnetConnected: boolean;
+  testnetLoading: boolean;
+  testnetNetworkLabel: string;
+  testnetWalletAddress: string;
+  testnetDestAddress: string;
+  testnetPiBalance: number;
+  testnetPiRC1Balance: number;
+  testnetLatestLedger: number;
+  testnetTxHash: string | null;
+  testnetExplorerUrl: string | null;
+  testnetStatusMsg: string | null;
+  testnetError: string | null;
+  connectTestnetWallet: () => Promise<void>;
+  mintPiRC1Testnet: () => Promise<void>;
+  sendPiRC1Testnet: () => Promise<void>;
 }
 
 const EcosystemContext = createContext<EcosystemContextValue | null>(null);
@@ -168,6 +186,18 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
   const [miniApps, setMiniApps] = useState<MiniAppItem[]>(INITIAL_MINIAPPS);
   const [stablecoins, setStablecoins] = useState<StablecoinPosition[]>(INITIAL_STABLECOINS);
   const [marketplaceAgents, setMarketplaceAgents] = useState<MarketplaceAgent[]>(INITIAL_MARKETPLACE_AGENTS);
+  const [modeTab, setModeTab] = useState<'demo' | 'testnet'>('demo');
+  const [testnetConnected, setTestnetConnected] = useState(false);
+  const [testnetLoading, setTestnetLoading] = useState(false);
+  const [testnetWalletAddress, setTestnetWalletAddress] = useState('');
+  const [testnetDestAddress, setTestnetDestAddress] = useState('');
+  const [testnetPiBalance, setTestnetPiBalance] = useState(0);
+  const [testnetPiRC1Balance, setTestnetPiRC1Balance] = useState(0);
+  const [testnetLatestLedger, setTestnetLatestLedger] = useState(0);
+  const [testnetTxHash, setTestnetTxHash] = useState<string | null>(null);
+  const [testnetExplorerUrl, setTestnetExplorerUrl] = useState<string | null>(null);
+  const [testnetStatusMsg, setTestnetStatusMsg] = useState<string | null>(null);
+  const [testnetError, setTestnetError] = useState<string | null>(null);
 
   const creditLineLimitPi = piScore >= 800 ? 1000 : piScore >= 700 ? 500 : 0;
 
@@ -743,6 +773,91 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
     URL.revokeObjectURL(url);
   }, [transactions]);
 
+  const connectTestnetWallet = useCallback(async () => {
+    setTestnetLoading(true);
+    setTestnetError(null);
+    setModeTab('testnet');
+    try {
+      const res = await fetch('/api/testnet/pirc1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'connect',
+          walletAddress: testnetWalletAddress || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to connect Pi Testnet wallet');
+      setTestnetConnected(true);
+      setTestnetWalletAddress(data.walletAddress);
+      setTestnetDestAddress(data.testDestinationAddress || '');
+      setTestnetPiBalance(Number(data.testnetPiBalance ?? 0));
+      setTestnetPiRC1Balance(Number(data.pirc1Balance ?? 0));
+      setTestnetLatestLedger(Number(data.latestLedger ?? 0));
+      setTestnetStatusMsg('Connected to Pi Testnet via Stellar Soroban Testnet.');
+    } catch (err) {
+      setTestnetError(err instanceof Error ? err.message : 'Testnet connection error');
+    } finally {
+      setTestnetLoading(false);
+    }
+  }, [testnetWalletAddress]);
+
+  const mintPiRC1Testnet = useCallback(async () => {
+    if (!testnetWalletAddress) {
+      setTestnetError('Connect Pi Testnet Wallet first.');
+      return;
+    }
+    setTestnetLoading(true);
+    setTestnetError(null);
+    try {
+      const res = await fetch('/api/testnet/pirc1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'mint', walletAddress: testnetWalletAddress }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Mint failed on Stellar Testnet');
+      setTestnetPiBalance(Number(data.testnetPiBalance ?? testnetPiBalance));
+      setTestnetPiRC1Balance(Number(data.pirc1Balance ?? testnetPiRC1Balance));
+      setTestnetLatestLedger(Number(data.latestLedger ?? testnetLatestLedger));
+      setTestnetTxHash(data.txHash || null);
+      setTestnetExplorerUrl(data.explorerUrl || null);
+      setTestnetStatusMsg(data.message || 'Minted 1 PiRC-1 Test Token.');
+    } catch (err) {
+      setTestnetError(err instanceof Error ? err.message : 'Mint failed');
+    } finally {
+      setTestnetLoading(false);
+    }
+  }, [testnetWalletAddress, testnetPiBalance, testnetPiRC1Balance, testnetLatestLedger]);
+
+  const sendPiRC1Testnet = useCallback(async () => {
+    if (!testnetWalletAddress) {
+      setTestnetError('Connect Pi Testnet Wallet first.');
+      return;
+    }
+    setTestnetLoading(true);
+    setTestnetError(null);
+    try {
+      const res = await fetch('/api/testnet/pirc1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send', walletAddress: testnetWalletAddress }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Send failed on Stellar Testnet');
+      setTestnetPiBalance(Number(data.testnetPiBalance ?? testnetPiBalance));
+      setTestnetPiRC1Balance(Number(data.pirc1Balance ?? testnetPiRC1Balance));
+      setTestnetLatestLedger(Number(data.latestLedger ?? testnetLatestLedger));
+      setTestnetTxHash(data.txHash || null);
+      setTestnetExplorerUrl(data.explorerUrl || null);
+      setTestnetStatusMsg(data.message || 'Sent 1 PiRC-1 to Test Address.');
+    } catch (err) {
+      setTestnetError(err instanceof Error ? err.message : 'Send failed');
+    } finally {
+      setTestnetLoading(false);
+    }
+  }, [testnetWalletAddress, testnetPiBalance, testnetPiRC1Balance, testnetLatestLedger]);
+
   return (
     <EcosystemContext.Provider
       value={{
@@ -818,6 +933,23 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
         marketplaceAgents,
         buyMarketplaceAgent,
         rateMarketplaceAgent,
+        modeTab,
+        setModeTab,
+        testnetConnected,
+        testnetLoading,
+        testnetNetworkLabel: 'Pi Testnet',
+        testnetWalletAddress,
+        testnetDestAddress,
+        testnetPiBalance,
+        testnetPiRC1Balance,
+        testnetLatestLedger,
+        testnetTxHash,
+        testnetExplorerUrl,
+        testnetStatusMsg,
+        testnetError,
+        connectTestnetWallet,
+        mintPiRC1Testnet,
+        sendPiRC1Testnet,
       }}
     >
       {children}

@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
     "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.10.0",

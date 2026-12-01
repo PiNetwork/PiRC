@@ -13,6 +13,7 @@ import { RemittanceCentralBankTab } from '@/components/tabs/RemittanceCentralBan
 import { DaoLaunchpadAcademyTab } from '@/components/tabs/DaoLaunchpadAcademyTab';
 import { SecurityFounderTab } from '@/components/tabs/SecurityFounderTab';
 import { GenesisSuperAppTab } from '@/components/tabs/GenesisSuperAppTab';
+import { PiRC1TestnetPanel } from '@/components/PiRC1TestnetPanel';
 
 const TABS = [
   { id: 'overview', label: 'Dashboard & Wallet' },
@@ -26,7 +27,20 @@ const TABS = [
 ];
 
 export default function HomePage() {
-  const { authMode, username, loginWithPi, enterDemo, activeTab, setActiveTab, globalPaused } = useEcosystem();
+  const {
+    authMode,
+    username,
+    loginWithPi,
+    enterDemo,
+    activeTab,
+    setActiveTab,
+    globalPaused,
+    modeTab,
+    setModeTab,
+    connectTestnetWallet,
+    testnetConnected,
+    testnetLoading,
+  } = useEcosystem();
 
   return (
     <div className="space-y-8">
@@ -44,20 +58,41 @@ export default function HomePage() {
               Autonomous AI banking, foreign real-world asset ownership, instant cross-border remittances, and post-quantum security powered exclusively by Pi Auth.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                onClick={loginWithPi}
-                className="min-h-[48px] rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
-              >
-                {authMode === 'pi' ? `Connected: ${username}` : 'Launch App with Pi'}
-              </button>
-              <button
-                onClick={enterDemo}
-                className="min-h-[48px] rounded-lg border border-amber-500/40 bg-[#171C28] px-6 py-3 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
-              >
-                {authMode === 'demo' ? 'Active Demo: @demo_user' : 'Try Demo as @demo_user'}
-              </button>
-              <PWAInstallButton />
+            <div className="space-y-2 pt-2">
+              <div className="text-[11px] font-mono text-amber-300">
+                TESTNET ONLY - No Real Pi, No Real Value
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={connectTestnetWallet}
+                  disabled={testnetLoading}
+                  className="min-h-[48px] rounded-lg border border-amber-400 bg-amber-500/20 px-5 py-3 text-sm font-semibold text-amber-200 hover:bg-amber-500/30 disabled:opacity-60 transition-colors"
+                >
+                  {testnetLoading
+                    ? 'Connecting Pi Testnet...'
+                    : testnetConnected
+                      ? 'Pi Testnet Connected'
+                      : 'Connect Pi Testnet Wallet'}
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={loginWithPi}
+                  className="min-h-[48px] rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
+                >
+                  {authMode === 'pi' ? `Connected: ${username}` : 'Launch App with Pi'}
+                </button>
+                <button
+                  onClick={() => {
+                    enterDemo();
+                    setModeTab('demo');
+                  }}
+                  className="min-h-[48px] rounded-lg border border-amber-500/40 bg-[#171C28] px-6 py-3 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
+                >
+                  {authMode === 'demo' ? 'Active Demo: @demo_user' : 'Try Demo as @demo_user'}
+                </button>
+                <PWAInstallButton />
+              </div>
             </div>
           </div>
 
@@ -104,32 +139,70 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Core Platform Module Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10">
-        {TABS.map((tab) => (
+      {/* Mode Switcher: [ Demo ] | [ Testnet ] */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#11151E] px-4 py-3">
+        <div className="flex items-center gap-2">
           <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`min-h-[48px] rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-              activeTab === tab.id
-                ? 'bg-amber-500 text-black font-semibold'
-                : 'bg-[#11151E] text-gray-300 border border-white/10 hover:text-white'
+            onClick={() => setModeTab('demo')}
+            className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+              modeTab === 'demo'
+                ? 'bg-amber-500 text-black'
+                : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
             }`}
           >
-            {tab.label}
+            Demo
           </button>
-        ))}
+          <span className="text-gray-600" aria-hidden="true">|</span>
+          <button
+            onClick={() => setModeTab('testnet')}
+            className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+              modeTab === 'testnet'
+                ? 'bg-amber-500 text-black'
+                : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
+            }`}
+          >
+            Testnet
+          </button>
+        </div>
+        <span className="text-xs font-mono text-gray-400">
+          {modeTab === 'demo'
+            ? 'Demo Portfolio ($57,094 USD) — Preserved'
+            : 'TESTNET ONLY - No Real Pi, No Real Value'}
+        </span>
       </div>
 
-      {/* Active Tab Content */}
-      {activeTab === 'overview' && <WalletOverviewTab />}
-      {activeTab === 'genesis' && <GenesisSuperAppTab />}
-      {activeTab === 'staking' && <StakingExchangeTab />}
-      {activeTab === 'rwa' && <RwaMarketplaceTab />}
-      {activeTab === 'trading' && <TradingCopyTab />}
-      {activeTab === 'remittance' && <RemittanceCentralBankTab />}
-      {activeTab === 'dao' && <DaoLaunchpadAcademyTab />}
-      {activeTab === 'security' && <SecurityFounderTab />}
+      {modeTab === 'testnet' ? (
+        <PiRC1TestnetPanel />
+      ) : (
+        <>
+          {/* Core Platform Module Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`min-h-[48px] rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  activeTab === tab.id
+                    ? 'bg-amber-500 text-black font-semibold'
+                    : 'bg-[#11151E] text-gray-300 border border-white/10 hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Active Tab Content */}
+          {activeTab === 'overview' && <WalletOverviewTab />}
+          {activeTab === 'genesis' && <GenesisSuperAppTab />}
+          {activeTab === 'staking' && <StakingExchangeTab />}
+          {activeTab === 'rwa' && <RwaMarketplaceTab />}
+          {activeTab === 'trading' && <TradingCopyTab />}
+          {activeTab === 'remittance' && <RemittanceCentralBankTab />}
+          {activeTab === 'dao' && <DaoLaunchpadAcademyTab />}
+          {activeTab === 'security' && <SecurityFounderTab />}
+        </>
+      )}
     </div>
   );
 }
