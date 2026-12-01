@@ -5,19 +5,26 @@ import Link from 'next/link';
 import { ExternalLink, Search } from 'lucide-react';
 import { PIRC_SPECS } from '@/lib/data';
 
-type PircFilter = 'All' | '1-10' | '11-20' | '21-25' | '26-35 ULTIMATE' | 'Final' | 'Draft';
+type PircFilter =
+  | 'All'
+  | '1-10'
+  | '11-25'
+  | '26-35 ULTIMATE'
+  | '36-50 ETERNAL'
+  | 'Final'
+  | 'Draft';
 
 const FILTER_OPTIONS: PircFilter[] = [
   'All',
   '1-10',
-  '11-20',
-  '21-25',
+  '11-25',
   '26-35 ULTIMATE',
+  '36-50 ETERNAL',
   'Final',
   'Draft',
 ];
 
-const CIVILIZATION_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: number; desc: string }[] = [
+const ETERNAL_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: number; desc: string }[] = [
   {
     name: 'Earth Layer',
     range: 'PiRC 1-10',
@@ -26,25 +33,25 @@ const CIVILIZATION_LAYERS: { name: string; range: string; filter: PircFilter; fi
     desc: 'Token · Subscriptions · Agents · RWA · Banking · DID · DAO',
   },
   {
-    name: 'Intelligence Layer',
-    range: 'PiRC 11-20',
-    filter: '11-20',
+    name: 'Intelligence & Genesis',
+    range: 'PiRC 11-25',
+    filter: '11-25',
     firstNum: 11,
-    desc: 'Quantum Wallet · Data · Treasury · Marketplace · Super App · Stablecoin',
-  },
-  {
-    name: 'Genesis Layer',
-    range: 'PiRC 21-25',
-    filter: '21-25',
-    firstNum: 21,
-    desc: 'AI Constitution · Quantum Internet · Space · UBI · Genesis',
+    desc: 'Quantum · Treasury · Super App · Stablecoin · Constitution · Space · UBI',
   },
   {
     name: 'Ultimate Layer',
     range: 'PiRC 26-35',
     filter: '26-35 ULTIMATE',
     firstNum: 26,
-    desc: 'AGI OS · Neural · Consciousness · Entanglement · Dream · Immortal · God Protocol',
+    desc: 'AGI OS · Neural · Consciousness · Entanglement · Dream · Immortal',
+  },
+  {
+    name: 'Eternal Layer',
+    range: 'PiRC 36-50',
+    filter: '36-50 ETERNAL',
+    firstNum: 36,
+    desc: 'Health · Edu · Energy · Food · DNA · Time · Multiverse · Peace · Omega',
   },
 ];
 
@@ -57,9 +64,9 @@ export default function PircProtocolsPage() {
     const q = query.trim().toLowerCase();
     return PIRC_SPECS.filter((spec) => {
       if (filter === '1-10' && (spec.number < 1 || spec.number > 10)) return false;
-      if (filter === '11-20' && (spec.number < 11 || spec.number > 20)) return false;
-      if (filter === '21-25' && (spec.number < 21 || spec.number > 25)) return false;
+      if (filter === '11-25' && (spec.number < 11 || spec.number > 25)) return false;
       if (filter === '26-35 ULTIMATE' && (spec.number < 26 || spec.number > 35)) return false;
+      if (filter === '36-50 ETERNAL' && (spec.number < 36 || spec.number > 50)) return false;
       if (filter === 'Final' && spec.status !== 'Final') return false;
       if (filter === 'Draft' && spec.status !== 'Draft') return false;
       if (!q) return true;
@@ -82,9 +89,9 @@ export default function PircProtocolsPage() {
     const nextList = PIRC_SPECS.filter((spec) => {
       if (nextFilter === 'All') return true;
       if (nextFilter === '1-10') return spec.number >= 1 && spec.number <= 10;
-      if (nextFilter === '11-20') return spec.number >= 11 && spec.number <= 20;
-      if (nextFilter === '21-25') return spec.number >= 21 && spec.number <= 25;
+      if (nextFilter === '11-25') return spec.number >= 11 && spec.number <= 25;
       if (nextFilter === '26-35 ULTIMATE') return spec.number >= 26 && spec.number <= 35;
+      if (nextFilter === '36-50 ETERNAL') return spec.number >= 36 && spec.number <= 50;
       if (nextFilter === 'Final') return spec.status === 'Final';
       if (nextFilter === 'Draft') return spec.status === 'Draft';
       return true;
@@ -98,13 +105,13 @@ export default function PircProtocolsPage() {
     <div className="space-y-8">
       <section className="rounded-xl border border-amber-500/25 bg-[#11151E] p-6 space-y-4">
         <div className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-300">
-          GENESIS ULTIMATE 1-35 🏆 UNMATCHABLE
+          GENESIS ETERNAL 1-50 🏆 UNTOUCHABLE
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white">
-          KOSASIH PiRC Protocol Layer (PiRC 1-35) - GENESIS ULTIMATE UNMATCHABLE
+          KOSASIH PiRC Protocol Layer (PiRC 1-50) - GENESIS ETERNAL UNTOUCHABLE
         </h1>
         <p className="text-sm text-gray-400">
-          Author: KOSASIH · 35 Protocols · From Pi to AGI to Space to Immortality · Forked from PiNetwork/PiRC
+          Author: KOSASIH · 50 Protocols · From Pi to Eternity · Forked from PiNetwork/PiRC
         </p>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
@@ -129,16 +136,16 @@ export default function PircProtocolsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search PiRC, AGI, Quantum, Dream..."
+              placeholder="Search PiRC 1-50, Health, DNA, Omega..."
               className="w-full min-h-[40px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
             />
           </div>
         </div>
       </section>
 
-      {/* PiRC-35 Four-Layer Living Civilization Architecture */}
+      {/* PiRC-50 Eternal Civilization Layer Map */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {CIVILIZATION_LAYERS.map((layer) => (
+        {ETERNAL_LAYERS.map((layer) => (
           <button
             key={layer.name}
             onClick={() => {
