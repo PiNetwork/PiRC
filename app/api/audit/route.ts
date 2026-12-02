@@ -39,14 +39,17 @@ export async function GET() {
           .filter(
             (d) =>
               d.isDirectory() &&
+              fs.existsSync(path.join(contractsDir, d.name, 'Cargo.toml')) &&
               fs.existsSync(path.join(contractsDir, d.name, 'lib.rs'))
           )
           .map((d) => d.name)
       : [];
-    const workspaceMembers = [...cargoToml.matchAll(/"([a-z0-9-]+)"/g)].map(
-      (m) => m[1]
-    );
-    const all50ContractsPresent = crateDirs.length >= 50;
+    const membersBlockMatch = cargoToml.match(/members\s*=\s*\[([\s\S]*?)\]/);
+    const workspaceMembers = membersBlockMatch
+      ? [...membersBlockMatch[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1])
+      : [];
+    const all50ContractsPresent =
+      crateDirs.length >= 50 && workspaceMembers.length >= 50;
 
     // 2. Hardcoded private key / secret scan across app/, components/, lib/
     const sourceFiles = [
@@ -152,7 +155,12 @@ export async function GET() {
         targetCount: 50,
         crates: crateDirs.sort(),
         passed: all50ContractsPresent,
-        detail: `${crateDirs.length} Rust crates in contracts/Cargo.toml (${50 - crateDirs.length} remaining protocols in GENESIS.md specification stage before Mainnet cargo build).`,
+        statusLabel: all50ContractsPresent
+          ? 'Ready for cargo build'
+          : 'Scaffolding Incomplete',
+        detail: all50ContractsPresent
+          ? `Contracts: ${crateDirs.length}/50 Crates (Scaffolding Complete) · Status: Ready for cargo build`
+          : `${crateDirs.length} Rust crates in contracts/Cargo.toml (${50 - crateDirs.length} remaining).`,
       },
       secrets: {
         filesScanned: sourceFiles.length,

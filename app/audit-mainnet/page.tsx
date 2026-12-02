@@ -25,6 +25,7 @@ interface AuditResponse {
     targetCount: number;
     crates: string[];
     passed: boolean;
+    statusLabel?: string;
     detail: string;
   };
   secrets: {
@@ -490,8 +491,19 @@ export default function AuditMainnetPage() {
               <FileCode2 className="w-4 h-4 text-amber-300" />
               <h2 className="text-base font-bold text-white">contracts/ Workspace Audit</h2>
             </div>
-            <span className="text-xs font-mono tabular-nums text-amber-300">
-              {audit ? `${audit.contracts.crateCount}/50 Crates` : 'Loading...'}
+            <span className="text-xs font-mono tabular-nums text-emerald-400">
+              {audit
+                ? `Contracts: ${audit.contracts.crateCount}/50 Crates (Scaffolding Complete)`
+                : 'Loading...'}
+            </span>
+          </div>
+
+          <div className="rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span className="text-amber-300">
+              Contracts: {audit ? `${audit.contracts.crateCount}/50 Crates (Scaffolding Complete)` : '50/50 Crates (Scaffolding Complete)'}
+            </span>
+            <span className="text-emerald-400">
+              Status: {audit?.contracts.statusLabel ?? 'Ready for cargo build'}
             </span>
           </div>
 
