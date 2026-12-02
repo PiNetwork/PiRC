@@ -114,7 +114,7 @@ const VERIFIED_TESTNET_PROOFS = [
   {
     pirc: 'PiRC-11',
     action: 'Create Test Quantum Wallet',
-    hash: 'a3738ac8c809d0ece6e51078c4acbcbe244db335bfda6c60cf88b8c03c0e075b',
+    hash: 'e15f00037725ec970be05ded401aaecf11f6a02857296a15fd42217fe266607e',
   },
   {
     pirc: 'PiRC-36',
