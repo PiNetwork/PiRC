@@ -250,6 +250,25 @@ export default function AuditMainnetPage() {
 
   return (
     <div className="space-y-8">
+      {/* Release Freeze Banner: v1.0.0-RC1 */}
+      <section className="rounded-xl border border-amber-400/50 bg-[#17130A] p-5 space-y-2 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-amber-300">
+            <Lock className="w-4 h-4 shrink-0" />
+            <span>Release: v1.0.0-RC1 - GENESIS ETERNAL 1-50 - FROZEN</span>
+          </div>
+          <span className="text-xs text-amber-200/80">
+            TESTNET ONLY - No Real Pi, No Real Value
+          </span>
+        </div>
+        <div className="text-xs text-gray-200 tabular-nums">
+          Build: 50/50 PASS | Testnet Ledger: #6,037,797 | Audit: 6/6 PASS
+        </div>
+        <div className="text-xs font-semibold text-amber-200">
+          Status: FROZEN - Ready for Pi Core Team Review, NOT YET Mainnet Live
+        </div>
+      </section>
+
       {/* Header Section */}
       <section className="rounded-xl border border-amber-500/25 bg-[#11151E] p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
