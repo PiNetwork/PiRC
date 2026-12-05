@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const controller = require('../controllers/stablecoin.controller');
+const controller = require('./stablecoin.cotroller');
 
 const router = express.Router();
 
