@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const controller = require('../controllers/allocation.controller');
+const controller = require('./allocation.controller');
 
 const router = express.Router();
 
