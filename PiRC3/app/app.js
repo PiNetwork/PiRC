@@ -9,9 +9,9 @@
 'use strict';
 
 const express = require('express');
-const allocationRoutes = require('../Api/routes/allocation.routes');
-const stablecoinRoutes = require('../Api/routes/stablecoin.routes');
-const errorHandler = require('../Api/middleware/errorHandler');
+const allocationRoutes = require('./allocation.routes');
+const stablecoinRoutes = require('./stablecoin.routes');
+const errorHandler = require('./errorhandler');
 
 function createApp() {
   const app = express();
