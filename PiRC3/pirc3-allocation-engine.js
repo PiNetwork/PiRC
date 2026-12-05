@@ -76,6 +76,9 @@ class PiRCAllocationEngine {
    * into the pool for tokens, sampled at `steps` points.
    */
   computeEffectivePriceCurve(steps = 10) {
+    if (!Number.isInteger(steps) || steps < 1 || steps > 10000) {
+      throw new Error('steps must be an integer between 1 and 10000');
+    }
     const { poolTokens, poolReserveValue, constantProductK } = this.computePoolParameters();
     const curve = [];
     for (let i = 0; i <= steps; i++) {
