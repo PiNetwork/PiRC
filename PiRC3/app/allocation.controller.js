@@ -1,7 +1,7 @@
 'use strict';
 
-const { PiRCAllocationEngine } = require('../../service/allocationEngine');
-const repository = require('../../database/repository');
+const { PiRCAllocationEngine } = require('../pirc3-allocation-engine');
+const repository = require('./Repository');
 
 /** POST /api/allocations — register a new allocation config and return its pool summary. */
 function createAllocation(req, res) {
