@@ -13,7 +13,7 @@ This module does NOT store private keys, seed phrases, passwords,
 or other long-lived secrets.
 """
 
-from future import annotations
+from __future__ import annotations
 
 import hashlib
 import hmac
