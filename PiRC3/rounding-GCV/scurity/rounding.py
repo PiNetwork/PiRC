@@ -181,7 +181,7 @@ def encrypt_balance_record(
     Returns a JSON-serializable dict safe to store in a database
     column (e.g. BYTEA/BLOB/base64 text).
     """
-    shared_secret, kem_ciphertext = ML_KEM_768.encaps(encapsulation_key)
+    kem_ciphertext, shared_secret = ML_KEM_768.encaps(encapsulation_key)
 
     aesgcm = AESGCM(shared_secret)
     nonce = os.urandom(_NONCE_SIZE)
