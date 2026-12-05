@@ -4,8 +4,8 @@
   "description": "PiRC3 allocation system and stablecoin mechanism (design stage), with a REST API layer.",
   "main": "app/index.js",
   "scripts": {
-    "start": "node app/index.js",
-    "dev": "node --watch app/index.js",
+    "start": "node index.js",
+    "dev": "node --watch index.js",
     "demo:engine": "node service/allocationEngine.js",
     "demo:stablecoin": "node service/stablecoinMechanism.js",
     "validate": "python3 service/pirc3_validate.py --demo"
