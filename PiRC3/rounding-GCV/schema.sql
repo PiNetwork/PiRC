@@ -48,7 +48,7 @@ $$;
 
 DROP TRIGGER IF EXISTS wallets_round_balance ON wallets;
 CREATE TRIGGER wallets_round_balance
-    BEFORE INSERT OR UPDATE OF raw_balance, decimals ON wallets
+    BEFORE INSERT OR UPDATE ON wallets
     FOR EACH ROW
     EXECUTE FUNCTION trg_round_wallet_balance();
 
