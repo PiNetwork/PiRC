@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS wallets (
     rounded_balance NUMERIC(38, 6) NOT NULL DEFAULT 0
                         CHECK (rounded_balance >= 0),
     decimals        SMALLINT NOT NULL DEFAULT 6
-                        CHECK (decimals >= 0 AND decimals <= 18),
+                        CHECK (decimals = 6),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
