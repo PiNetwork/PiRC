@@ -97,6 +97,9 @@ class StablecoinMechanism {
     if (amount > this.circulatingSupply) throw new Error('Cannot redeem more than circulating supply');
 
     const reserveShare = (amount / this.circulatingSupply) * this.reserveLedger.getTotalReserveValue();
+    if (!Number.isFinite(feePercent) || feePercent < 0 || feePercent > 100) {
+      throw new Error('feePercent must be between 0 and 100');
+    }
     const fee = reserveShare * (feePercent / 100);
     const payout = reserveShare - fee;
 
