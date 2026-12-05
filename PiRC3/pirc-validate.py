@@ -51,8 +51,20 @@ class ValidationReport:
 
 
 def _sum_percentage(splits, label, report):
-    total = sum(s.get("percentage", 0) for s in splits)
-    if abs(total - 100) > 0.01:
+    total = 0
+    invalid = False
+    for split in splits:
+        percentage = split.get("percentage")
+        if (
+            isinstance(percentage, bool)
+            or not isinstance(percentage, (int, float))
+            or not 0 <= percentage <= 100
+        ):
+            invalid = True
+            report.add_error(f"{label} percentages must each be in range 0-100")
+        else:
+            total += percentage
+    if not invalid and abs(total - 100) > 0.01:
         report.add_error(f"{label} percentages sum to {total}, expected 100")
 
 
