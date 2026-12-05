@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS wallets (
                         ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT chk_raw_balance_nonneg CHECK (raw_balance >= 0),
     CONSTRAINT chk_rounded_balance_nonneg CHECK (rounded_balance >= 0),
-    CONSTRAINT chk_decimals_range CHECK (decimals BETWEEN 0 AND 18),
+    CONSTRAINT chk_decimals_value CHECK (decimals = 6),
     CONSTRAINT fk_wallets_owner FOREIGN KEY (owner_user_id)
         REFERENCES users (user_id)
 ) ENGINE=InnoDB;
