@@ -133,7 +133,7 @@ db.swap_execution.createIndex({ launch_id: 1, engagement_rank: 1 });
 
 db.launch_config.insertMany([
   {
-    launch_id: "PIRC-D1-ALLOC-0001",
+  launch_id: "PIRC-D2-ALLOC-0001",
     project_name: "PiRC Demo Launch (Design 1)",
     design_variant: "design_1",
     chain: "pi-network-soroban",
