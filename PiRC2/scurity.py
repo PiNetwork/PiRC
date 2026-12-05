@@ -146,7 +146,7 @@ class ReplayGuard:
     atomic nonce insertion/expiration semantics.
     """
 
-    def init(self) -> None:
+    def __init__(self) -> None:
         self._used: dict[str, int] = {}
 
     def check_and_use(
