@@ -30,15 +30,19 @@ export function MobileBottomNav() {
         <span>Home</span>
       </button>
       <button
-        onClick={() => navigateTab('wallet', '/')}
-        className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs text-gray-300 hover:text-amber-400"
+        onClick={() => router.push('/wallet')}
+        className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs ${
+          pathname === '/wallet' ? 'text-amber-400' : 'text-gray-300 hover:text-amber-400'
+        }`}
       >
         <Wallet className="w-4 h-4" />
         <span>Wallet</span>
       </button>
       <button
-        onClick={() => navigateTab('rwa', '/')}
-        className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs text-gray-300 hover:text-amber-400"
+        onClick={() => router.push('/rwa')}
+        className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs ${
+          pathname === '/rwa' ? 'text-amber-400' : 'text-gray-300 hover:text-amber-400'
+        }`}
       >
         <Building2 className="w-4 h-4" />
         <span>RWA</span>

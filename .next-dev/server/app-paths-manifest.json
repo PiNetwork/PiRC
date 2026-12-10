@@ -1,5 +1,8 @@
 {
+  "/wallet/page": "app/wallet/page.js",
   "/pirc-protocols/page": "app/pirc-protocols/page.js",
-  "/api/testnet/pirc-layer2/route": "app/api/testnet/pirc-layer2/route.js",
-  "/api/testnet/pirc1/route": "app/api/testnet/pirc1/route.js"
+  "/rwa/page": "app/rwa/page.js",
+  "/page": "app/page.js",
+  "/api/audit/route": "app/api/audit/route.js",
+  "/audit-mainnet/page": "app/audit-mainnet/page.js"
 }
