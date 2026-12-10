@@ -141,10 +141,23 @@ export default function PircProtocolsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 pb-6">
+      {/* Top Banner */}
+      <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs font-mono font-semibold text-amber-300">
+          TESTNET ONLY - No Real Pi, No Real Value
+        </div>
+        <div className="text-xs font-mono text-gray-300">
+          PiRC Protocols 1-50 · GENESIS ETERNAL 1-50 FROZEN
+        </div>
+      </section>
+
       <section className="rounded-xl border border-amber-500/25 bg-[#11151E] p-6 space-y-4">
-        <div className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-300">
-          GENESIS ETERNAL 1-50 🏆 UNTOUCHABLE
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-300">
+            GENESIS ETERNAL 1-50 🏆 UNTOUCHABLE
+          </div>
+          <span className="text-xs font-mono text-amber-300">PiRC Protocols 1-50</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white">
           KOSASIH PiRC Protocol Layer (PiRC 1-50) - GENESIS ETERNAL UNTOUCHABLE
@@ -213,10 +226,18 @@ export default function PircProtocolsPage() {
             filteredSpecs.map((spec) => {
               const isFinal = spec.status === 'Final';
               return (
-                <button
+                <div
                   key={spec.num}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelected(spec.num)}
-                  className={`min-h-[48px] w-full text-left rounded-lg border px-4 py-3 transition-colors space-y-1.5 ${
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelected(spec.num);
+                    }
+                  }}
+                  className={`min-h-[48px] w-full text-left rounded-lg border px-4 py-3 transition-colors space-y-1.5 cursor-pointer ${
                     current.num === spec.num
                       ? 'border-amber-400 bg-amber-500/15 text-amber-200'
                       : isFinal
@@ -242,7 +263,21 @@ export default function PircProtocolsPage() {
                   <p className="text-xs text-gray-400 line-clamp-2 leading-snug">
                     {spec.abstract}
                   </p>
-                </button>
+                  <div className="pt-1 flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="text-gray-400">Status: Frozen</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(spec.num);
+                        setModeTab('demo');
+                      }}
+                      className="rounded border border-amber-400/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      View Spec (Demo)
+                    </button>
+                  </div>
+                </div>
               );
             })
           )}

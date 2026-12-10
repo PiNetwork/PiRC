@@ -48,15 +48,21 @@ export function MobileBottomNav() {
         <span>RWA</span>
       </button>
       <button
-        onClick={() => router.push('/super-intelligence')}
-        className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs text-gray-300 hover:text-amber-400"
+        onClick={() => router.push('/ai')}
+        className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs ${
+          pathname === '/ai' || pathname === '/super-intelligence'
+            ? 'text-amber-400'
+            : 'text-gray-300 hover:text-amber-400'
+        }`}
       >
         <BrainCircuit className="w-4 h-4" />
         <span>AI</span>
       </button>
       <button
-        onClick={() => navigateTab('security', '/')}
-        className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs text-gray-300 hover:text-amber-400"
+        onClick={() => router.push('/profile')}
+        className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs ${
+          pathname === '/profile' ? 'text-amber-400' : 'text-gray-300 hover:text-amber-400'
+        }`}
       >
         <UserCheck className="w-4 h-4" />
         <span>Profile</span>
