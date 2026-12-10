@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Lock, Search } from 'lucide-react';
-import { PIRC_SPECS, ASSET_RATES_USD } from '@/lib/data';
+import { ExternalLink, Lock, Search, X } from 'lucide-react';
+import { PIRC_SPECS, ASSET_RATES_USD, type PircSpecItem } from '@/lib/data';
 import { useEcosystem } from '@/lib/ecosystem-context';
 import { PiRC1TestnetPanel } from '@/components/PiRC1TestnetPanel';
 import { PiRCLayer1TestnetPanel } from '@/components/PiRCLayer1TestnetPanel';
@@ -67,6 +67,38 @@ const FIVE_LAYERS: { name: string; range: string; filter: PircFilter; firstNum: 
   },
 ];
 
+type PircCategoryFilter =
+  | 'All'
+  | 'Banking'
+  | 'AI'
+  | 'RWA'
+  | 'Quantum'
+  | 'DAO'
+  | 'CBDC'
+  | 'Identity';
+
+const CATEGORY_FILTER_OPTIONS: PircCategoryFilter[] = [
+  'All',
+  'Banking',
+  'AI',
+  'RWA',
+  'Quantum',
+  'DAO',
+  'CBDC',
+  'Identity',
+];
+
+function getPircCategory(spec: PircSpecItem): Exclude<PircCategoryFilter, 'All'> {
+  const num = spec.number;
+  if ([9].includes(num)) return 'CBDC';
+  if ([4, 23, 39].includes(num)) return 'RWA';
+  if ([11, 22, 29, 30, 31, 40, 41, 47].includes(num)) return 'Quantum';
+  if ([8, 15, 16, 17, 20, 34, 42].includes(num)) return 'Identity';
+  if ([10, 25, 33, 45, 48, 50].includes(num)) return 'DAO';
+  if ([1, 2, 5, 6, 7, 13, 19, 24, 38, 46].includes(num)) return 'Banking';
+  return 'AI';
+}
+
 function getLayerLabel(num: number): string {
   if (num <= 10) return 'Layer 1 · Earth (1-10)';
   if (num <= 20) return 'Layer 2 · Intelligence (11-20)';
@@ -77,8 +109,10 @@ function getLayerLabel(num: number): string {
 
 export default function PircProtocolsPage() {
   const [filter, setFilter] = useState<PircFilter>('All');
+  const [categoryFilter, setCategoryFilter] = useState<PircCategoryFilter>('All');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(PIRC_SPECS[0].num);
+  const [modalSpec, setModalSpec] = useState<PircSpecItem | null>(null);
   const {
     modeTab,
     setModeTab,
@@ -108,15 +142,19 @@ export default function PircProtocolsPage() {
       if (filter === '36-50 ETERNAL' && (spec.number < 36 || spec.number > 50)) return false;
       if (filter === 'Final' && spec.status !== 'Final') return false;
       if (filter === 'Draft' && spec.status !== 'Draft') return false;
+      if (categoryFilter !== 'All' && getPircCategory(spec) !== categoryFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         spec.num.toLowerCase().includes(q) ||
+        String(spec.number).includes(q) ||
         spec.title.toLowerCase().includes(q) ||
         spec.abstract.toLowerCase().includes(q) ||
         spec.referencePath.toLowerCase().includes(q)
       );
     });
-  }, [filter, query]);
+  }, [filter, categoryFilter, query]);
 
   const current =
     filteredSpecs.find((p) => p.num === selected) ||
@@ -183,14 +221,46 @@ export default function PircProtocolsPage() {
             ))}
           </div>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full lg:w-80">
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search PiRC 1-50 or title..."
+              placeholder="Search PiRC by number or title..."
               className="w-full min-h-[40px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
             />
+          </div>
+        </div>
+
+        {/* Category Filter Buttons & Count */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-t border-white/10 pt-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORY_FILTER_OPTIONS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setCategoryFilter(cat);
+                  const nextList = PIRC_SPECS.filter(
+                    (s) => cat === 'All' || getPircCategory(s) === cat
+                  );
+                  if (nextList.length > 0 && !nextList.some((s) => s.num === selected)) {
+                    setSelected(nextList[0].num);
+                  }
+                }}
+                className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  categoryFilter === cat
+                    ? 'border-amber-400 bg-amber-500/20 text-amber-200'
+                    : 'border-white/10 bg-[#090B10] text-gray-300 hover:border-amber-400/40 hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="text-xs font-mono tabular-nums text-amber-300 whitespace-nowrap shrink-0">
+            Showing {filteredSpecs.length} / {PIRC_SPECS.length} PiRC
           </div>
         </div>
       </section>
@@ -202,6 +272,7 @@ export default function PircProtocolsPage() {
             key={layer.name}
             onClick={() => {
               setFilter(layer.filter);
+              setCategoryFilter('All');
               setQuery('');
               setSelected(`PiRC-${layer.firstNum}`);
             }}
@@ -257,8 +328,9 @@ export default function PircProtocolsPage() {
                       {spec.status}
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-amber-300/80">
-                    {getLayerLabel(spec.number)}
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-amber-300/80">
+                    <span>{getLayerLabel(spec.number)}</span>
+                    <span className="text-gray-300">Category: {getPircCategory(spec)}</span>
                   </div>
                   <p className="text-xs text-gray-400 line-clamp-2 leading-snug">
                     {spec.abstract}
@@ -271,10 +343,11 @@ export default function PircProtocolsPage() {
                         e.stopPropagation();
                         setSelected(spec.num);
                         setModeTab('demo');
+                        setModalSpec(spec);
                       }}
                       className="rounded border border-amber-400/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors whitespace-nowrap shrink-0"
                     >
-                      View Spec (Demo)
+                      View Detail
                     </button>
                   </div>
                 </div>
@@ -727,6 +800,84 @@ export default function PircProtocolsPage() {
           )}
         </div>
       </div>
+
+      {modalSpec && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pirc-detail-modal-title"
+          onClick={() => setModalSpec(null)}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl border border-amber-400/40 bg-[#11151E] p-6 space-y-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="rounded border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-300">
+                    {modalSpec.num}
+                  </span>
+                  <span className="rounded border border-white/15 bg-[#090B10] px-2 py-0.5 text-gray-300">
+                    Category: {getPircCategory(modalSpec)}
+                  </span>
+                  <span className="rounded border border-white/15 bg-[#090B10] px-2 py-0.5 text-gray-300">
+                    Status: Frozen ({modalSpec.status})
+                  </span>
+                </div>
+                <h2 id="pirc-detail-modal-title" className="text-xl font-bold text-white pt-1">
+                  {modalSpec.num}: {modalSpec.title}
+                </h2>
+                <div className="text-xs font-mono text-gray-400">
+                  {getLayerLabel(modalSpec.number)} · Demo Specification View
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalSpec(null)}
+                aria-label="Close detail modal"
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:border-amber-400/50 hover:text-white transition-colors shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                Abstract
+              </h3>
+              <p className="text-sm text-gray-200 leading-relaxed">{modalSpec.abstract}</p>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                Specification Summary
+              </h3>
+              <ul className="space-y-2 text-sm text-gray-300 list-disc pl-5 leading-relaxed">
+                {modalSpec.specs.map((line, idx) => (
+                  <li key={idx}>{line}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-lg border border-amber-400/30 bg-[#090B10] px-4 py-3 text-xs font-mono text-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+              <span>GENESIS ETERNAL 1-50 · FROZEN</span>
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setModalSpec(null)}
+                className="min-h-[44px] rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 transition-colors"
+              >
+                Close Detail
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
