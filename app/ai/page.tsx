@@ -4,11 +4,14 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  Bot,
   BrainCircuit,
   MessageSquare,
   PauseCircle,
   PlayCircle,
+  Send,
   ShieldCheck,
+  User,
 } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
 
@@ -20,6 +23,32 @@ const AGENT_ACCURACY: Record<string, string> = {
   treasury: '98.2%',
 };
 
+interface ChatMessage {
+  id: string;
+  sender: 'user' | 'ai';
+  text: string;
+}
+
+function getLocalAiDemoReply(rawInput: string): string {
+  const input = rawInput.toLowerCase();
+  if (input.includes('pi score') || input.includes('score')) {
+    return 'Pi Score Anda 842/1000 - Tier: Excellent. 30% Transaction, 25% Staking, 25% Loan, 20% Community. (Demo data)';
+  }
+  if (input.includes('wallet') || input.includes('balance') || input.includes('saldo')) {
+    return 'Wallet Anda: 12,500 Pi, 4,200 USDT, 0.18 BTC, 2.45 ETH. Total $57,094. (Demo data)';
+  }
+  if (input.includes('rwa')) {
+    return 'RWA Anda: Napa Valley Vineyard 2 Shares 12% APY, Egypt Gold Mine 1 Share 18% APY. (Demo data)';
+  }
+  if (input.includes('pirc')) {
+    return 'PiRC 1-50 FROZEN. Genesis Eternal Locked. 6 Hash Verified. (Demo data)';
+  }
+  if (input.includes('price') || input.includes('harga')) {
+    return 'Harga Pi Demo: $10.24 / Pi. TESTNET ONLY - No Real Value. (Demo data)';
+  }
+  return 'Saya AI Demo PiRC. Saya bisa jawab: Pi Score, Wallet, RWA, PiRC, Harga Pi. Coba ketik salah satu. (Demo - No Real AI)';
+}
+
 export default function AiPage() {
   const {
     agents,
@@ -29,8 +58,30 @@ export default function AiPage() {
     executeNaturalLanguage,
   } = useEcosystem();
 
+  const [chatInput, setChatInput] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      id: 'welcome-ai',
+      sender: 'ai',
+      text: 'Halo! Saya AI Demo PiRC. Tanyakan tentang Pi Score, Wallet, RWA, PiRC, atau Harga Pi. (Demo - No Real AI)',
+    },
+  ]);
   const [prompt, setPrompt] = useState('Analyze PiRC-13 Treasury & PiRC-4 yield balance');
   const [aiAlert, setAiAlert] = useState<string | null>(null);
+
+  const handleSendChat = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const trimmed = chatInput.trim();
+    if (!trimmed) return;
+    const reply = getLocalAiDemoReply(trimmed);
+    const ts = Date.now();
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-${ts}`, sender: 'user', text: trimmed },
+      { id: `ai-${ts + 1}`, sender: 'ai', text: reply },
+    ]);
+    setChatInput('');
+  };
 
   const handleAskAi = async () => {
     const res = await executeNaturalLanguage(prompt);
@@ -60,6 +111,77 @@ export default function AiPage() {
         </span>
       </section>
 
+      {/* AI Chat Box AT TOP */}
+      <section className="rounded-xl border border-purple-500/35 bg-[#11151E] p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div className="inline-flex items-center gap-2">
+            <Bot className="w-5 h-5 text-purple-300" />
+            <h2 className="text-lg font-bold text-white">Ask PiRC AI (Demo)</h2>
+          </div>
+          <span className="text-xs font-mono text-purple-300">
+            Local Rules · Demo Only
+          </span>
+        </div>
+
+        {/* Chat History */}
+        <div className="max-h-80 overflow-y-auto space-y-3 rounded-lg border border-white/10 bg-[#090B10] p-4">
+          {messages.map((msg) => {
+            const isUser = msg.sender === 'user';
+            return (
+              <div
+                key={msg.id}
+                className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-xl px-4 py-2.5 text-sm leading-relaxed border ${
+                    isUser
+                      ? 'bg-blue-600/25 border-blue-400/45 text-blue-100'
+                      : 'bg-purple-600/25 border-purple-400/45 text-purple-100'
+                  }`}
+                >
+                  <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-mono opacity-80">
+                    {isUser ? (
+                      <>
+                        <User className="w-3 h-3" />
+                        <span>User</span>
+                      </>
+                    ) : (
+                      <>
+                        <Bot className="w-3 h-3" />
+                        <span>PiRC AI (Demo)</span>
+                      </>
+                    )}
+                  </div>
+                  <div>{msg.text}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Chat Input + Send Button */}
+        <form onSubmit={handleSendChat} className="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            value={chatInput}
+            onChange={(e) => setChatInput(e.target.value)}
+            placeholder="Ask AI: Berapa Pi Score Saya? ..."
+            className="flex-1 min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] px-3.5 text-sm text-white placeholder:text-gray-500"
+          />
+          <button
+            type="submit"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Send className="w-4 h-4" />
+            Send
+          </button>
+        </form>
+
+        <p className="text-xs font-mono text-gray-400">
+          Demo Only - Local Rules, No Real LLM, No Real Pi
+        </p>
+      </section>
+
       {/* Header & Controls */}
       <section className="rounded-xl border border-amber-500/25 bg-[#11151E] p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
@@ -83,7 +205,7 @@ export default function AiPage() {
               className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               <MessageSquare className="w-4 h-4" />
-              Ask AI (Demo)
+              Ask AI
             </button>
 
             <button
