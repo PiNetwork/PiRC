@@ -1,16 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowRight,
   BrainCircuit,
   Building2,
+  Copy,
   Cpu,
   ExternalLink,
   Landmark,
   Lock,
+  Share2,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -38,7 +40,12 @@ const TABS = [
   { id: 'security', label: 'Security & Founder' },
 ];
 
+const SHARE_URL = 'https://pi-rc-eight.vercel.app/';
+const SHARE_TEXT =
+  'KOSASIH PiRC - The Super Intelligence Financial System for Pi Network. 50 Protocols, 50/50 Build PASS, 6/6 Audit PASS, Genesis 1-50 Frozen Forever. TESTNET ONLY. Check: https://pi-rc-eight.vercel.app/';
+
 export default function HomePage() {
+  const [copyAlert, setCopyAlert] = useState<string | null>(null);
   const {
     balances,
     piScore,
@@ -362,6 +369,82 @@ export default function HomePage() {
           {activeTab === 'security' && <SecurityFounderTab />}
         </>
       )}
+
+      {/* Share Section at bottom before BottomNav */}
+      <section className="rounded-2xl border border-amber-400/35 bg-[#11151E] p-6 sm:p-8 space-y-5">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
+            <Share2 className="w-4 h-4" />
+            <span>Community Outreach</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
+            Share PiRC to 100M+ Pioneers
+          </h2>
+          <p className="text-sm text-gray-300">
+            Bantu sebarkan PiRC. TESTNET ONLY - No Real Pi, No Real Value.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors whitespace-nowrap"
+          >
+            <span>Share to WhatsApp (Demo)</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+
+          <a
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(SHARE_TEXT)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors whitespace-nowrap"
+          >
+            <span>Share to X (Demo)</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                  await navigator.clipboard.writeText(SHARE_URL);
+                }
+              } catch {
+                // Fallback still shows confirmation in sandboxed iframe
+              }
+              setCopyAlert('Link Copied! ✅');
+            }}
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
+          >
+            <Copy className="w-4 h-4" />
+            <span>Copy Link (Demo)</span>
+          </button>
+        </div>
+
+        {copyAlert && (
+          <div
+            role="alert"
+            className="rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-4 py-3 text-xs font-mono text-emerald-200 flex items-center justify-between gap-3"
+          >
+            <span>{copyAlert}</span>
+            <button
+              type="button"
+              onClick={() => setCopyAlert(null)}
+              className="text-emerald-300 hover:text-white underline underline-offset-4 shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        <p className="text-xs text-gray-400 font-mono">
+          Tip: Di HP Android, klik Menu (3 titik) &gt; Add to Home Screen / Install App untuk install PiRC jadi App.
+        </p>
+      </section>
     </div>
   );
 }

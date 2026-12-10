@@ -32,6 +32,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#F9C80E" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="PiRC" />
+      </head>
       <body className="min-h-screen bg-[#090B10] text-gray-100 font-sans antialiased">
         <Script src="https://sdk.minepi.com/pi-sdk.js" strategy="afterInteractive" />
         <EcosystemProvider>
